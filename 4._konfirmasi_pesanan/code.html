@@ -133,16 +133,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- ITPLN-Verified Cleaner Card -->
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY6Suc-3tSiDwD2bxKhhbNWkztjWXRvkIo2he3Cy4EeUn1PAtDwSjgvNAUy-rIaHUl-bGAJAKp89Fyc0VDjJYLXXOwrKWYCodsRyoL2AsF2wXeC-_Z8BUcxS0sp4rF4aRdrxdqvEhIouZUg6U_dng4lu3jHKg5r4EQqvyiJelXEfCOQ0qB6JTl9LviCB9DzvSTookpWRKyn9SPxU-1aL7znfvmtKtfzf8C14zY6qx8wMLDUxS92CgaO1Y" alt="Foto petugas Mas Rizky" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY6Suc-3tSiDwD2bxKhhbNWkztjWXRvkIo2he3Cy4EeUn1PAtDwSjgvNAUy-rIaHUl-bGAJAKp89Fyc0VDjJYLXXOwrKWYCodsRyoL2AsF2wXeC-_Z8BUcxS0sp4rF4aRdrxdqvEhIouZUg6U_dng4lu3jHKg5r4EQqvyiJelXEfCOQ0qB6JTl9LviCB9DzvSTookpWRKyn9SPxU-1aL7znfvmtKtfzf8C14zY6qx8wMLDUxS92CgaO1Y" alt="Foto petugas KsatriaCare" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
           <div class="flex-1 flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between gap-gutter-sm">
-              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mas Rizky</h2>
-              <button id="toggle-profile-btn" type="button" class="font-body text-label-md text-light-primary hover:underline">
-                <span data-design-text-token="label-md">Lihat Profil</span>
-              </button>
+              <h2 id="conf-cleaner-name" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mas Rizky</h2>
+              <div class="flex items-center gap-2">
+                <button id="switch-cleaner-btn" type="button" class="font-body text-label-sm px-2 py-0.5 rounded bg-light-primary-container text-light-primary hover:opacity-90">
+                  Ganti Petugas
+                </button>
+                <button id="toggle-profile-btn" type="button" class="font-body text-label-md text-light-primary hover:underline">
+                  <span data-design-text-token="label-md">Lihat Profil</span>
+                </button>
+              </div>
             </div>
             <div class="flex items-center gap-gutter-xs">
-              <span class="font-body text-label-md text-on-amber-container tabular-nums" data-design-text-token="label-md">4.9 ★ (120+ kos ITPLN)</span>
+              <span id="conf-cleaner-rating" class="font-body text-label-md text-on-amber-container tabular-nums" data-design-text-token="label-md">4.9 ★ (120+ kos ITPLN)</span>
             </div>
             <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-teal-container text-on-teal-container font-body text-label-sm self-start">
               <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">verified_user</span>
@@ -157,19 +162,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Order Summary Card -->
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ringkasan Pesanan</h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ringkasan Pesanan</h2>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <a href="../2._pilih_paket_configurator/code.html" class="text-light-primary hover:underline">Ubah Paket</a>
+            <span class="text-outline-variant">•</span>
+            <a href="../3._jadwal_keamanan/code.html" class="text-light-primary hover:underline">Ubah Jadwal</a>
+          </div>
+        </div>
         <dl class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pemesan &amp; Kos</dt>
+            <dd id="conf-student" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Fadlan • Kos H. Malik</dd>
+          </div>
           <div class="flex items-center justify-between gap-gutter-sm">
             <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Paket</dt>
             <dd id="conf-paket" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Paket Rutin Mingguan</dd>
           </div>
           <div class="flex items-center justify-between gap-gutter-sm">
             <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fokus Sesi</dt>
-            <dd id="conf-focus" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Fokus Plafon &amp; Kamar</dd>
+            <dd id="conf-focus" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Sistem Bergantian (Hemat)</dd>
           </div>
           <div class="flex items-center justify-between gap-gutter-sm">
             <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tambahan</dt>
-            <dd id="conf-addons" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Add-on Alat Pel</dd>
+            <dd id="conf-addons" class="font-body text-label-md text-light-on-surface text-right" data-design-text-token="label-md">Alat Pel Lengkap</dd>
           </div>
           <div class="flex items-center justify-between gap-gutter-sm">
             <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jadwal</dt>
@@ -179,19 +195,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Aturan Aktif</dt>
             <dd id="conf-rules" class="font-body text-label-md text-on-teal-container text-right" data-design-text-token="label-md">Mode Ditunggu + Pintu Terbuka</dd>
           </div>
+          <div id="conf-note-row" class="hidden flex items-center justify-between gap-gutter-sm">
+            <dt class="font-body text-body-sm text-light-on-surface-variant">Catatan</dt>
+            <dd id="conf-note" class="font-body text-body-sm text-light-on-surface text-right italic"></dd>
+          </div>
         </dl>
       </article>
 
       <!-- Price Details -->
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
-        <h2 class="font-headline text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Rincian Biaya</h2>
+        <div class="flex items-center justify-between mb-gutter-xs">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rincian Biaya</h2>
+          <button id="toggle-promo-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container font-mono text-[11px] font-medium hover:opacity-90">
+            ITPLN-PROMO ✓
+          </button>
+        </div>
         <div class="flex items-center justify-between">
           <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
           <span id="conf-subtotal" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Rp 60.000</span>
         </div>
         <div class="flex items-center justify-between">
           <span class="font-body text-body-md text-on-teal-container" data-design-text-token="body-md">Diskon Ksatria ITPLN</span>
-          <span class="font-body text-label-md text-on-teal-container tabular-nums" data-design-text-token="label-md">-Rp 5.000</span>
+          <span id="conf-discount" class="font-body text-label-md text-on-teal-container tabular-nums" data-design-text-token="label-md">-Rp 5.000</span>
         </div>
         <div class="border-t border-outline-variant my-gutter-xs"></div>
         <div class="flex items-center justify-between">
@@ -221,6 +246,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Tunai ke Petugas</span>
           </label>
         </div>
+        <p id="payment-hint" class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-muted px-gutter-md py-gutter-sm rounded-md">
+          Kode QRIS akan ditampilkan setelah petugas tiba atau via WhatsApp Admin.
+        </p>
       </section>
 
     </main>
@@ -233,9 +261,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Dual Action Buttons at Bottom -->
     <div class="fixed bottom-0 left-0 right-0 z-30 max-w-md md:max-w-lg mx-auto bg-light-surface-card border-t border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
-      <a href="../5._pantau_sesi_live_tracker/code.html?booked=1" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95">
+      <button id="confirm-schedule-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95">
         <span data-design-text-token="label-lg">Konfirmasi &amp; Jadwalkan</span>
-      </a>
+      </button>
       <button id="send-wa-admin-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-surface-card text-light-primary border border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
         <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;" aria-hidden="true">chat</span>
         <span data-design-text-token="label-md">Kirim Order ke WhatsApp Admin</span>
@@ -244,26 +272,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="../ksatriacare-store.js"></script>
   <script>
     (function () {
-      function formatRp(num) {
-        return 'Rp ' + (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      var store = window.KsatriaStore;
+      var cleaners = store.getCleaners();
+      var order = store.getOrder();
+      var cleanerIdx = cleaners.findIndex(function (c) { return c.name === order.cleanerName; });
+      if (cleanerIdx < 0) cleanerIdx = 0;
+
+      var paymentHints = {
+        'QRIS': 'Kode QRIS akan ditampilkan setelah petugas tiba atau via WhatsApp Admin.',
+        'GoPay': 'Pembayaran GoPay diproses aman ke nomor resmi KsatriaCare ITPLN.',
+        'Dana': 'Pembayaran Dana diproses aman ke nomor resmi KsatriaCare ITPLN.',
+        'Tunai ke Petugas': 'Bayar tunai langsung ke petugas setelah kamar selesai dibersihkan.'
+      };
+
+      function renderOrder() {
+        order = store.getOrder();
+        document.getElementById('conf-student').textContent = (order.studentName || 'Fadlan') + ' • ' + (order.kosName || 'Kos H. Malik');
+        document.getElementById('conf-paket').textContent = order.paketLabel || 'Paket Rutin Mingguan';
+        document.getElementById('conf-focus').textContent = order.focusLabel || 'Sistem Bergantian (Hemat)';
+        document.getElementById('conf-addons').textContent = order.addonsText || 'Tidak ada tambahan';
+        document.getElementById('conf-schedule').textContent = order.schedule || 'Besok (5 Des), 15:00 WIB';
+        document.getElementById('conf-rules').textContent = order.rules || 'Mode Ditunggu + Pintu Terbuka';
+        if (order.note) {
+          document.getElementById('conf-note-row').classList.remove('hidden');
+          document.getElementById('conf-note').textContent = order.note;
+        }
+        var subtotal = typeof order.subtotal === 'number' ? order.subtotal : 60000;
+        var discount = order.promoActive === false ? 0 : 5000;
+        var total = Math.max(0, subtotal - discount);
+        document.getElementById('conf-subtotal').textContent = store.formatRp(subtotal);
+        document.getElementById('conf-discount').textContent = discount > 0 ? '-' + store.formatRp(discount) : 'Rp 0';
+        document.getElementById('conf-total').textContent = store.formatRp(total);
+        document.getElementById('toggle-promo-btn').textContent = discount > 0 ? 'ITPLN-PROMO ✓' : 'Pakai Promo ITPLN';
+        store.saveOrder({ discount: discount, total: total });
       }
 
-      var order = {};
-      try {
-        order = JSON.parse(localStorage.getItem('ksatriacare_order') || '{}');
-      } catch (e) {}
+      function renderCleaner() {
+        var c = cleaners[cleanerIdx] || cleaners[0];
+        document.getElementById('conf-cleaner-name').textContent = c.name;
+        document.getElementById('conf-cleaner-rating').textContent = c.rating + ' ITPLN';
+        document.getElementById('cleaner-profile-note').textContent = c.bio + ' Area: ' + c.area + '.';
+        store.saveOrder({ cleanerName: c.name });
+      }
 
-      if (order.paketLabel) document.getElementById('conf-paket').textContent = order.paketLabel;
-      if (order.focusLabel) document.getElementById('conf-focus').textContent = order.focusLabel;
-      if (order.addonsText) document.getElementById('conf-addons').textContent = order.addonsText;
-      if (order.schedule) document.getElementById('conf-schedule').textContent = order.schedule;
-      if (order.rules) document.getElementById('conf-rules').textContent = order.rules;
-      if (typeof order.subtotal === 'number') document.getElementById('conf-subtotal').textContent = formatRp(order.subtotal);
-      if (typeof order.total === 'number') document.getElementById('conf-total').textContent = formatRp(order.total);
+      document.getElementById('switch-cleaner-btn').addEventListener('click', function () {
+        cleanerIdx = (cleanerIdx + 1) % cleaners.length;
+        renderCleaner();
+      });
 
+      document.getElementById('toggle-promo-btn').addEventListener('click', function () {
+        var cur = store.getOrder();
+        store.saveOrder({ promoActive: cur.promoActive === false });
+        renderOrder();
+      });
+
+      var savedPay = order.paymentMethod || 'QRIS';
       document.querySelectorAll('input[name="payment"]').forEach(function (radio) {
+        if (radio.value === savedPay) radio.checked = true;
+        var card = radio.closest('.pay-card');
+        if (card) {
+          card.classList.toggle('border-electric-navy', radio.checked);
+          card.classList.toggle('border-outline-variant', !radio.checked);
+        }
+        if (radio.checked) {
+          document.getElementById('payment-hint').textContent = paymentHints[radio.value] || '';
+        }
         radio.addEventListener('change', function () {
           document.querySelectorAll('.pay-card').forEach(function (c) {
             c.classList.remove('border-electric-navy');
@@ -274,6 +350,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             active.classList.remove('border-outline-variant');
             active.classList.add('border-electric-navy');
           }
+          document.getElementById('payment-hint').textContent = paymentHints[radio.value] || '';
+          store.saveOrder({ paymentMethod: radio.value });
         });
       });
 
@@ -285,19 +363,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      document.getElementById('confirm-schedule-btn').addEventListener('click', function () {
+        var created = store.commitCurrentOrder();
+        window.location.href = '../5._pantau_sesi_live_tracker/code.html?booked=1&orderId=' + encodeURIComponent(created.id);
+      });
+
       var waAdminBtn = document.getElementById('send-wa-admin-btn');
       var toast = document.getElementById('wa-toast');
       if (waAdminBtn && toast) {
         waAdminBtn.addEventListener('click', function () {
-          var pay = document.querySelector('input[name="payment"]:checked');
-          var msg = 'Order KsatriaCare: ' + document.getElementById('conf-paket').textContent + ' | ' + document.getElementById('conf-schedule').textContent + ' | Total: ' + document.getElementById('conf-total').textContent + ' (' + (pay ? pay.value : 'QRIS') + ')';
+          var o = store.getOrder();
+          var msg = 'Order KsatriaCare (' + (o.studentName || 'Fadlan') + ' - ' + (o.kosName || 'Kos H. Malik') + '): ' + o.paketLabel + ' | ' + o.schedule + ' | Petugas: ' + o.cleanerName + ' | Total: ' + store.formatRp(o.total) + ' (' + (o.paymentMethod || 'QRIS') + ')';
           if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function () {});
           toast.classList.remove('hidden');
-          setTimeout(function () {
-            toast.classList.add('hidden');
-          }, 3000);
+          setTimeout(function () { toast.classList.add('hidden'); }, 3000);
         });
       }
+
+      renderCleaner();
+      renderOrder();
     })();
   </script>
 

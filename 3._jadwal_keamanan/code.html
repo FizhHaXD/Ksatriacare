@@ -117,14 +117,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-screen max-w-md md:max-w-lg mx-auto bg-light-surface flex flex-col page-enter md:border-x md:border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Task Flow Header -->
-    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center gap-gutter-md">
-      <a href="../2._pilih_paket_configurator/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Pilih Paket" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-outline-variant text-light-on-surface hover:bg-light-surface-muted transition-colors duration-state-change ease-state-change">
-        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
-      </a>
-      <div class="flex flex-col">
-        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jadwal &amp; Keamanan</h1>
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Langkah 2 dari 3 • Waktu &amp; Protokol Kos</span>
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../2._pilih_paket_configurator/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Pilih Paket" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-outline-variant text-light-on-surface hover:bg-light-surface-muted transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jadwal &amp; Keamanan</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Langkah 2 dari 3 • Waktu &amp; Protokol Kos</span>
+        </div>
       </div>
+      <span id="header-price-pill" class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-2.5 py-1 rounded-full tabular-nums">Rp 55.000</span>
     </header>
 
     <!-- Main Content -->
@@ -171,6 +174,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" class="time-chip px-gutter-md py-gutter-sm rounded-full bg-light-surface-card text-light-on-surface border border-outline-variant font-body text-label-md">
             <span data-design-text-token="label-md">Sabtu Pagi</span>
           </button>
+          <button id="custom-time-btn" type="button" class="px-gutter-md py-gutter-sm rounded-full bg-light-surface-muted text-light-primary border border-outline-variant font-body text-label-md">
+            + Jam Lainnya
+          </button>
+        </div>
+        <div id="custom-time-wrap" class="hidden flex items-center gap-gutter-sm">
+          <input id="custom-time-input" type="time" value="14:00" class="rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+          <button id="apply-custom-time" type="button" class="px-3 py-2 rounded-md bg-light-primary text-light-on-primary text-xs font-semibold">Pakai Jam Ini</button>
         </div>
       </section>
 
@@ -209,14 +219,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
           <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
             <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Pintu kamar terbuka sedikit selama pembersihan (Sesuai aturan kos)</span>
-            <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
+            <input id="rule-door-open" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
           </label>
           <div class="border-t border-outline-variant"></div>
           <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
             <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Wajib petugas terverifikasi area ITPLN &amp; tidak menginap</span>
-            <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
+            <input id="rule-verified-only" type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
           </label>
         </div>
+      </section>
+
+      <!-- Optional Note for Cleaner -->
+      <section aria-labelledby="note-heading" class="flex flex-col gap-gutter-xs">
+        <label id="note-heading" for="cleaner-note" class="font-headline text-title-sm text-light-on-surface">Catatan untuk Petugas (Opsional)</label>
+        <input id="cleaner-note" type="text" placeholder="Contoh: Tolong sapu kolong kasur &amp; meja belajar" class="w-full rounded-md border-outline-variant bg-light-surface-card text-sm focus:border-electric-navy focus:ring-electric-navy">
       </section>
 
     </main>
@@ -231,59 +247,119 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="../ksatriacare-store.js"></script>
   <script>
     (function () {
-      var selectedDate = 'Besok (5 Des)';
-      var selectedTime = '15:00 WIB';
+      var store = window.KsatriaStore;
+      var saved = store.getOrder();
+      var selectedDate = saved.dateLabel || 'Besok (5 Des)';
+      var selectedTime = saved.timeLabel || '15:00 WIB';
+
+      var pricePill = document.getElementById('header-price-pill');
+      if (pricePill) pricePill.textContent = store.formatRp(saved.total || 55000);
+
+      var noteInput = document.getElementById('cleaner-note');
+      if (noteInput && saved.note) noteInput.value = saved.note;
+
+      var doorCb = document.getElementById('rule-door-open');
+      var verCb = document.getElementById('rule-verified-only');
+      if (doorCb && typeof saved.doorOpen === 'boolean') doorCb.checked = saved.doorOpen;
+      if (verCb && typeof saved.verifiedOnly === 'boolean') verCb.checked = saved.verifiedOnly;
 
       function saveSchedule() {
         var sup = document.querySelector('input[name="supervision"]:checked');
-        var supText = sup && sup.value === 'diamankan' ? 'Barang Diamankan' : 'Mode Ditunggu';
-        var doorCb = document.querySelector('input[type="checkbox"]');
+        var supVal = sup ? sup.value : 'ditunggu';
+        var supText = supVal === 'diamankan' ? 'Barang Diamankan' : 'Mode Ditunggu';
         var doorText = doorCb && doorCb.checked ? ' + Pintu Terbuka' : '';
-        try {
-          var prev = JSON.parse(localStorage.getItem('ksatriacare_order') || '{}');
-          prev.schedule = selectedDate + ', ' + selectedTime;
-          prev.rules = supText + doorText;
-          localStorage.setItem('ksatriacare_order', JSON.stringify(prev));
-        } catch (e) {}
+        store.saveOrder({
+          dateLabel: selectedDate,
+          timeLabel: selectedTime,
+          schedule: selectedDate + ', ' + selectedTime,
+          supervision: supVal,
+          doorOpen: doorCb ? doorCb.checked : true,
+          verifiedOnly: verCb ? verCb.checked : true,
+          rules: supText + doorText,
+          note: noteInput ? noteInput.value.trim() : ''
+        });
       }
 
       var dateChips = document.querySelectorAll('.date-chip');
+      function highlightDate(chip) {
+        dateChips.forEach(function (c) {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
+          c.classList.add('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
+        chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
+      }
+
       dateChips.forEach(function (chip) {
+        var spans = chip.querySelectorAll('span');
+        var label = spans.length >= 2 ? spans[0].textContent.trim() + ' (' + spans[1].textContent.trim() + ')' : chip.textContent.trim();
+        if (label === selectedDate) highlightDate(chip);
         chip.addEventListener('click', function () {
-          dateChips.forEach(function (c) {
-            c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
-            c.classList.add('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
-          });
-          chip.classList.remove('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
-          chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
-          var spans = chip.querySelectorAll('span');
-          selectedDate = spans.length >= 2 ? spans[0].textContent.trim() + ' (' + spans[1].textContent.trim() + ')' : chip.textContent.trim();
+          highlightDate(chip);
+          selectedDate = label;
           saveSchedule();
         });
       });
 
       var timeChips = document.querySelectorAll('.time-chip');
+      function highlightTime(chip) {
+        timeChips.forEach(function (c) {
+          c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
+          c.classList.add('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
+        chip.classList.add('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
+      }
+
       timeChips.forEach(function (chip) {
+        var tText = chip.textContent.trim().split('•')[0].trim();
+        if (tText.indexOf(':') !== -1) tText += ' WIB';
+        if (tText === selectedTime) highlightTime(chip);
         chip.addEventListener('click', function () {
-          timeChips.forEach(function (c) {
-            c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
-            c.classList.add('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
-          });
-          chip.classList.remove('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
-          chip.classList.add('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
-          selectedTime = chip.textContent.trim().split('•')[0].trim();
-          if (selectedTime.indexOf(':') !== -1) selectedTime += ' WIB';
+          highlightTime(chip);
+          selectedTime = tText;
           saveSchedule();
         });
       });
 
+      var customBtn = document.getElementById('custom-time-btn');
+      var customWrap = document.getElementById('custom-time-wrap');
+      var customInput = document.getElementById('custom-time-input');
+      var applyCustom = document.getElementById('apply-custom-time');
+      if (customBtn && customWrap) {
+        customBtn.addEventListener('click', function () { customWrap.classList.toggle('hidden'); });
+      }
+      if (applyCustom && customInput) {
+        applyCustom.addEventListener('click', function () {
+          if (customInput.value) {
+            selectedTime = customInput.value + ' WIB';
+            timeChips.forEach(function (c) {
+              c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
+              c.classList.add('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
+            });
+            customBtn.textContent = selectedTime;
+            customWrap.classList.add('hidden');
+            saveSchedule();
+          }
+        });
+      }
+
       document.querySelectorAll('input[name="supervision"]').forEach(function (radio) {
+        if (radio.value === (saved.supervision || 'ditunggu')) {
+          radio.checked = true;
+        }
+        var card = radio.closest('.supervision-card');
+        if (card) {
+          card.classList.toggle('border-electric-navy', radio.checked);
+          card.classList.toggle('border-outline-variant', !radio.checked);
+        }
         radio.addEventListener('change', function () {
-          document.querySelectorAll('.supervision-card').forEach(function (card) {
-            card.classList.remove('border-electric-navy');
-            card.classList.add('border-outline-variant');
+          document.querySelectorAll('.supervision-card').forEach(function (c) {
+            c.classList.remove('border-electric-navy');
+            c.classList.add('border-outline-variant');
           });
           var activeCard = radio.closest('.supervision-card');
           if (activeCard) {
@@ -294,9 +370,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      document.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
-        cb.addEventListener('change', saveSchedule);
-      });
+      if (doorCb) doorCb.addEventListener('change', saveSchedule);
+      if (verCb) verCb.addEventListener('change', saveSchedule);
+      if (noteInput) noteInput.addEventListener('input', saveSchedule);
 
       saveSchedule();
     })();

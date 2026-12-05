@@ -224,9 +224,14 @@
                 <p class="text-sm font-semibold text-light-on-surface truncate">Mas Rizky tersedia</p>
                 <p id="hero-slot-status" class="text-xs text-light-on-surface-variant truncate">Kos H. Malik • Tiba ~15:00 WIB</p>
               </div>
-              <button type="button" data-open-wa class="px-3 py-1.5 rounded-md bg-light-primary-container text-light-primary text-xs font-semibold hover:bg-light-primary hover:text-light-on-primary transition-colors shrink-0">
-                Booking
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="hero-book-app-btn" type="button" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary text-xs font-semibold hover:opacity-95 transition-opacity">
+                  Atur Jadwal
+                </button>
+                <button type="button" data-open-wa class="px-3 py-1.5 rounded-md bg-light-primary-container text-light-primary text-xs font-semibold hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                  WA
+                </button>
+              </div>
             </div>
 
             <div class="flex items-center justify-between text-xs text-light-on-surface-variant pt-1">
@@ -390,7 +395,10 @@
           <div class="lg:col-span-5 bg-light-surface border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-4 lg:sticky lg:top-24">
             <div class="flex items-center justify-between border-b border-dashed border-outline-variant pb-3">
               <h3 class="font-headline font-bold text-base text-light-on-surface">Ringkasan Estimasi</h3>
-              <span class="font-mono text-xs text-light-primary bg-light-primary-container px-2 py-0.5 rounded">#KC-ITPLN</span>
+              <div class="flex items-center gap-2">
+                <button id="lp-reset-btn" type="button" class="text-xs font-semibold text-outline hover:text-light-primary">Reset</button>
+                <span class="font-mono text-xs text-light-primary bg-light-primary-container px-2 py-0.5 rounded">#KC-ITPLN</span>
+              </div>
             </div>
 
             <dl class="flex flex-col gap-2.5 text-sm">
@@ -425,6 +433,9 @@
               <button id="lp-continue-app" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-semibold text-sm hover:opacity-95 transition-opacity">
                 <span>Lanjut Pilih Jadwal &amp; Keamanan</span>
                 <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button id="lp-direct-confirm" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-outline-variant bg-light-surface-card text-light-primary font-semibold text-sm hover:bg-light-primary-container transition-colors">
+                <span>Langsung ke Konfirmasi Pesanan</span>
               </button>
               <button type="button" data-open-wa class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-surface-card text-on-whatsapp-container border border-whatsapp-green font-semibold text-sm hover:bg-whatsapp-container transition-colors">
                 <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;" aria-hidden="true">chat</span>
@@ -643,6 +654,9 @@
           <span>Buka WhatsApp</span>
         </a>
       </div>
+      <button id="wa-save-to-app" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold hover:opacity-95">
+        <span>Simpan Data &amp; Lanjut ke Aplikasi →</span>
+      </button>
 
       <p id="wa-copy-feedback" class="hidden text-xs font-semibold text-on-teal-container bg-teal-container px-3 py-2 rounded-md text-center">
         Pesan disalin! Silakan tempel ke WhatsApp Admin KsatriaCare.
@@ -650,8 +664,10 @@
     </div>
   </div>
 
+  <script src="ksatriacare-store.js"></script>
   <script>
     (function () {
+      var store = window.KsatriaStore;
       var menuBtn = document.getElementById('mobile-menu-btn');
       var mobileMenu = document.getElementById('mobile-menu');
       var menuIcon = document.getElementById('mobile-menu-icon');
@@ -775,24 +791,71 @@
         cb.addEventListener('change', recalc);
       });
 
+      function saveLpToStore() {
+        var areaName = heroArea ? heroArea.value.split('(')[0].split('—')[0].trim() : 'Kos H. Malik';
+        var cur = store.getOrder();
+        store.saveOrder({
+          kosName: (waKos && waKos.value.trim()) || areaName || cur.kosName,
+          studentName: (waNama && waNama.value.trim()) || cur.studentName,
+          freq: state.freq,
+          paketLabel: state.paketLabel,
+          basePrice: state.basePrice,
+          focusValue: state.focusExtra > 0 ? '20000' : '0',
+          focusLabel: state.focusLabel,
+          addons: state.addonsList,
+          addonsExtra: state.addonsExtra,
+          addonsText: state.addonsList.join(', ') || 'Tidak ada tambahan',
+          subtotal: state.basePrice + state.focusExtra + state.addonsExtra,
+          discount: state.discount,
+          total: state.total,
+          timeLabel: selectedHeroTime,
+          schedule: (cur.dateLabel || 'Besok (5 Des)') + ', ' + selectedHeroTime
+        });
+      }
+
+      var heroBookBtn = document.getElementById('hero-book-app-btn');
+      if (heroBookBtn) {
+        heroBookBtn.addEventListener('click', function () {
+          saveLpToStore();
+          window.location.href = '3._jadwal_keamanan/code.html';
+        });
+      }
+
       var continueBtn = document.getElementById('lp-continue-app');
       if (continueBtn) {
         continueBtn.addEventListener('click', function () {
-          try {
-            localStorage.setItem('ksatriacare_order', JSON.stringify({
-              freq: state.freq,
-              paketLabel: state.paketLabel,
-              basePrice: state.basePrice,
-              focusExtra: state.focusExtra,
-              focusLabel: state.focusLabel,
-              addonsExtra: state.addonsExtra,
-              addonsText: state.addonsList.join(', ') || 'Tidak ada tambahan',
-              subtotal: state.basePrice + state.focusExtra + state.addonsExtra,
-              discount: state.discount,
-              total: state.total
-            }));
-          } catch (e) {}
+          saveLpToStore();
           window.location.href = '3._jadwal_keamanan/code.html';
+        });
+      }
+
+      var directConfirmBtn = document.getElementById('lp-direct-confirm');
+      if (directConfirmBtn) {
+        directConfirmBtn.addEventListener('click', function () {
+          saveLpToStore();
+          window.location.href = '4._konfirmasi_pesanan/code.html';
+        });
+      }
+
+      var lpResetBtn = document.getElementById('lp-reset-btn');
+      if (lpResetBtn) {
+        lpResetBtn.addEventListener('click', function () {
+          store.resetOrder();
+          document.querySelectorAll('.lp-freq-card')[0].click();
+          document.querySelectorAll('input[name="lp_focus"]')[0].click();
+          var cbs = document.querySelectorAll('.lp-addon');
+          if (cbs[0]) cbs[0].checked = true;
+          if (cbs[1]) cbs[1].checked = true;
+          if (cbs[2]) cbs[2].checked = false;
+          recalc();
+        });
+      }
+
+      var waSaveBtn = document.getElementById('wa-save-to-app');
+      if (waSaveBtn) {
+        waSaveBtn.addEventListener('click', function () {
+          saveLpToStore();
+          window.location.href = '2._pilih_paket_configurator/code.html?freq=' + encodeURIComponent(state.freq);
         });
       }
 

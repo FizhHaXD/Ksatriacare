@@ -99,6 +99,9 @@
           <span class="material-symbols-outlined" style="font-size: 16px;">smartphone</span>
           <span>App Mahasiswa</span>
         </a>
+        <button id="reset-demo-btn" type="button" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface-variant hover:text-error">
+          <span>Reset Demo</span>
+        </button>
         <button id="open-add-order-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary text-xs sm:text-sm font-semibold hover:opacity-95">
           <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
           <span>Order Manual</span>
@@ -262,70 +265,18 @@
     </form>
   </div>
 
+  <script src="ksatriacare-store.js"></script>
   <script>
     (function () {
-      var orders = [
-        {
-          id: '#KC-ITPLN-042',
-          student: 'Fadlan',
-          kos: 'Kos H. Malik (Kamar 08)',
-          paket: 'Paket Rutin Mingguan',
-          detail: 'Sistem Bergantian • Alat Pel Lengkap',
-          schedule: 'Hari Ini, 15:00 WIB',
-          rules: 'Mode Ditunggu + Pintu Terbuka',
-          cleaner: 'Mas Rizky',
-          status: 'berlangsung',
-          total: 55000
-        },
-        {
-          id: '#KC-ITPLN-043',
-          student: 'Nabila Putri',
-          kos: 'Kos Duri Kosambi Barat',
-          paket: 'Paket Dua Mingguan',
-          detail: 'Bersih Total • Sapu Plafon',
-          schedule: 'Hari Ini, 16:30 WIB',
-          rules: 'Barang Diamankan + Pintu Terbuka',
-          cleaner: 'Mbak Sari',
-          status: 'menunggu',
-          total: 80000
-        },
-        {
-          id: '#KC-ITPLN-044',
-          student: 'Raka Pratama',
-          kos: 'Kos Semanan Indah',
-          paket: 'Sekali Panggil (On-Demand)',
-          detail: 'Bersih Menyeluruh • Titip Laundry',
-          schedule: 'Hari Ini, 19:00 WIB',
-          rules: 'Mode Ditunggu + Pintu Terbuka',
-          cleaner: 'Belum Ditugaskan',
-          status: 'menunggu',
-          total: 75000
-        },
-        {
-          id: '#KC-ITPLN-041',
-          student: 'Yoga Aditya',
-          kos: 'Kos H. Malik (Kamar 03)',
-          paket: 'Paket Rutin Mingguan',
-          detail: 'Sistem Bergantian',
-          schedule: 'Hari Ini, 10:00 WIB',
-          rules: 'Mode Ditunggu + Pintu Terbuka',
-          cleaner: 'Mas Bagas',
-          status: 'selesai',
-          total: 50000
-        }
-      ];
-
-      var cleaners = [
-        { name: 'Mas Rizky', area: 'Kos H. Malik & Gerbang ITPLN', rating: '4.9 ★', status: 'Sedang Tugas' },
-        { name: 'Mbak Sari', area: 'Duri Kosambi Barat', rating: '4.9 ★', status: 'Siap Jalan' },
-        { name: 'Mas Bagas', area: 'Semanan & Lingkar Luar', rating: '4.8 ★', status: 'Siap Jalan' }
-      ];
+      var store = window.KsatriaStore;
+      var orders = store.getQueue();
+      var cleaners = store.getCleaners();
 
       var activeFilter = 'all';
       var searchQuery = '';
 
       function formatRp(num) {
-        return 'Rp ' + (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return store.formatRp(num);
       }
 
       function showToast(msg) {
@@ -388,6 +339,7 @@
                 '<div class="flex items-center gap-2">' +
                   '<span class="font-mono text-xs font-medium text-light-primary">' + o.id + '</span>' +
                   statusBadge(o.status) +
+                  (o.rating ? '<span class="text-xs font-semibold text-on-amber-container">' + o.rating + '★</span>' : '') +
                 '</div>' +
                 '<span class="font-mono text-sm font-semibold text-light-on-surface tabular-nums">' + formatRp(o.total) + '</span>' +
               '</div>' +
@@ -406,8 +358,10 @@
                   '<label class="text-xs text-light-on-surface-variant">Petugas:</label>' +
                   '<select data-assign="' + o.id + '" class="assign-select rounded-md border-outline-variant bg-light-surface text-xs font-medium py-1 pl-2 pr-7 focus:border-electric-navy focus:ring-electric-navy">' + cleanerOptions + '</select>' +
                 '</div>' +
-                '<div class="flex items-center gap-2">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<a href="5._pantau_sesi_live_tracker/code.html?orderId=' + encodeURIComponent(o.id) + '" class="px-2.5 py-1.5 rounded-md border border-outline-variant text-xs font-semibold text-light-primary hover:bg-light-primary-container">Tracker</a>' +
                   '<button type="button" data-copy-wa="' + o.id + '" class="px-2.5 py-1.5 rounded-md border border-outline-variant text-xs font-semibold text-on-whatsapp-container hover:bg-whatsapp-container">Salin WA</button>' +
+                  '<button type="button" data-delete-id="' + o.id + '" class="px-2 py-1.5 rounded-md text-xs font-semibold text-error hover:bg-red-50">Hapus</button>' +
                   nextActionBtn(o) +
                 '</div>' +
               '</div>' +
@@ -418,11 +372,9 @@
         document.querySelectorAll('.assign-select').forEach(function (sel) {
           sel.addEventListener('change', function () {
             var id = sel.getAttribute('data-assign');
-            var target = orders.find(function (x) { return x.id === id; });
-            if (target) {
-              target.cleaner = sel.value;
-              showToast('Petugas ' + sel.value + ' ditugaskan ke ' + id);
-            }
+            store.updateQueueOrder(id, { cleaner: sel.value });
+            orders = store.getQueue();
+            showToast('Petugas ' + sel.value + ' ditugaskan ke ' + id);
           });
         });
 
@@ -433,17 +385,26 @@
             var target = orders.find(function (x) { return x.id === id; });
             if (!target) return;
             if (act === 'start') {
-              if (target.cleaner === 'Belum Ditugaskan') {
-                target.cleaner = 'Mas Bagas';
-              }
-              target.status = 'berlangsung';
-              showToast('Sesi ' + id + ' dimulai oleh ' + target.cleaner);
+              var cl = target.cleaner === 'Belum Ditugaskan' ? 'Mas Bagas' : target.cleaner;
+              store.updateQueueOrder(id, { cleaner: cl, status: 'berlangsung', stage: 2, checklist: ['done', 'process', 'pending'] });
+              showToast('Sesi ' + id + ' dimulai oleh ' + cl);
             } else if (act === 'finish') {
-              target.status = 'selesai';
+              store.updateQueueOrder(id, { status: 'selesai', stage: 3, checklist: ['done', 'done', 'done'] });
               showToast('Sesi ' + id + ' ditandai selesai');
             }
+            orders = store.getQueue();
             renderKPIs();
             renderOrders();
+          });
+        });
+
+        document.querySelectorAll('[data-delete-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-delete-id');
+            orders = store.deleteQueueOrder(id);
+            renderKPIs();
+            renderOrders();
+            showToast('Pesanan ' + id + ' dihapus dari antrean');
           });
         });
 
@@ -479,13 +440,13 @@
           btn.addEventListener('click', function () {
             var i = parseInt(btn.getAttribute('data-toggle-cleaner'), 10);
             cleaners[i].status = cleaners[i].status === 'Siap Jalan' ? 'Sedang Tugas' : 'Siap Jalan';
+            store.saveCleaners(cleaners);
             renderKPIs();
             renderRoster();
           });
         });
       }
 
-      // Filter tabs & search
       document.querySelectorAll('.filter-tab').forEach(function (tab) {
         tab.addEventListener('click', function () {
           document.querySelectorAll('.filter-tab').forEach(function (t) {
@@ -502,33 +463,15 @@
         renderOrders();
       });
 
-      // Check localStorage order from student flow
-      try {
-        var saved = JSON.parse(localStorage.getItem('ksatriacare_order') || 'null');
-        if (saved && saved.paketLabel) {
-          var syncBanner = document.getElementById('sync-order-banner');
-          document.getElementById('sync-order-label').textContent = saved.paketLabel + ' • ' + formatRp(saved.total || 55000);
-          syncBanner.classList.remove('hidden');
-          document.getElementById('import-order-btn').addEventListener('click', function () {
-            orders.unshift({
-              id: '#KC-ITPLN-0' + (45 + orders.length),
-              student: 'Mahasiswa ITPLN (Baru)',
-              kos: 'Kos H. Malik',
-              paket: saved.paketLabel,
-              detail: (saved.focusLabel || 'Sistem Bergantian') + ' • ' + (saved.addonsText || ''),
-              schedule: saved.schedule || 'Besok, 15:00 WIB',
-              rules: saved.rules || 'Mode Ditunggu + Pintu Terbuka',
-              cleaner: 'Belum Ditugaskan',
-              status: 'menunggu',
-              total: saved.total || 55000
-            });
-            syncBanner.classList.add('hidden');
-            renderKPIs();
-            renderOrders();
-            showToast('Pesanan dari aplikasi mahasiswa masuk ke antrean!');
-          });
-        }
-      } catch (e) {}
+      document.getElementById('reset-demo-btn').addEventListener('click', function () {
+        store.resetDemoAll();
+        orders = store.getQueue();
+        cleaners = store.getCleaners();
+        renderKPIs();
+        renderOrders();
+        renderRoster();
+        showToast('Data demo dikembalikan ke awal');
+      });
 
       // Manual order modal
       var modal = document.getElementById('add-order-modal');
@@ -549,8 +492,12 @@
           rules: document.getElementById('new-rules').value,
           cleaner: 'Belum Ditugaskan',
           status: 'menunggu',
-          total: parseInt(pkt[1], 10) || 55000
+          stage: 1,
+          checklist: ['pending', 'pending', 'pending'],
+          total: parseInt(pkt[1], 10) || 55000,
+          rating: 0
         });
+        store.saveQueue(orders);
         modal.classList.add('hidden');
         e.target.reset();
         renderKPIs();

@@ -117,14 +117,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-screen max-w-md md:max-w-lg mx-auto bg-light-surface flex flex-col page-enter md:border-x md:border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Contextual Header -->
-    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center gap-gutter-md">
-      <a href="../1._beranda_home_dashboard/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-outline-variant text-light-on-surface hover:bg-light-surface-muted transition-colors duration-state-change ease-state-change">
-        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
-      </a>
-      <div class="flex flex-col">
-        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pilih Paket</h1>
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Langkah 1 dari 3 • Konfigurasi Kamar</span>
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../1._beranda_home_dashboard/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-outline-variant text-light-on-surface hover:bg-light-surface-muted transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pilih Paket</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Langkah 1 dari 3 • Konfigurasi Kamar</span>
+        </div>
       </div>
+      <button id="reset-paket-btn" type="button" class="px-2.5 py-1 rounded-full bg-light-surface-muted text-light-on-surface-variant hover:text-light-primary font-body text-label-sm transition-colors">
+        Reset
+      </button>
     </header>
 
     <!-- Main Content -->
@@ -150,19 +155,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Room Type Card -->
       <section aria-labelledby="room-heading" class="flex flex-col gap-gutter-sm">
-        <h2 id="room-heading" class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Tipe Kamar Kos</h2>
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-card border border-electric-navy rounded-lg p-gutter-lg flex items-start gap-gutter-md">
-          <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
-            <span class="material-symbols-outlined" style="font-size: 22px;">bed</span>
-          </div>
-          <div class="flex-1 flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kamar Kos Standar Mahasiswa</h3>
-              <span class="material-symbols-outlined text-electric-navy" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex items-center justify-between">
+          <h2 id="room-heading" class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Tipe Kamar Kos</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Pilih ukuran kamar</span>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <label class="room-option flex items-start gap-gutter-md bg-light-surface-card border border-electric-navy rounded-lg p-gutter-lg cursor-pointer transition-colors">
+            <input type="radio" name="room_type" value="0" data-room="standard" data-label="Kamar Kos Standar Mahasiswa" checked class="mt-1 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined" style="font-size: 22px;">bed</span>
             </div>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kasur, Meja Belajar + KM Dalam</p>
-          </div>
-        </article>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kamar Kos Standar Mahasiswa</h3>
+                <span class="font-body text-label-sm text-on-teal-container bg-teal-container px-2 py-0.5 rounded-full">Standar</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kasur, Meja Belajar + KM Dalam (3×3 m)</p>
+            </div>
+          </label>
+          <label class="room-option flex items-start gap-gutter-md bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg cursor-pointer transition-colors">
+            <input type="radio" name="room_type" value="10000" data-room="luas" data-label="Kamar Kos Luas / Balkon" class="mt-1 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+            <div class="w-10 h-10 rounded-md bg-light-surface-muted text-light-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined" style="font-size: 22px;">king_bed</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kamar Kos Luas / Balkon</h3>
+                <span class="font-body text-label-md text-light-primary tabular-nums">+Rp 10.000</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kamar besar / sharing + area balkon (4×4 m)</p>
+            </div>
+          </label>
+        </div>
       </section>
 
       <!-- Alternating Focus Toggle (for Weekly / Bi-weekly) -->
@@ -257,20 +281,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="../ksatriacare-store.js"></script>
   <script>
     (function () {
+      var store = window.KsatriaStore;
       var tabs = document.querySelectorAll('.freq-tab');
+      var roomRadios = document.querySelectorAll('input[name="room_type"]');
       var focusRadios = document.querySelectorAll('input[name="focus_mode"]');
       var addonCbs = document.querySelectorAll('.addon-cb');
       var totalEl = document.getElementById('total-price');
       var focusSection = document.getElementById('focus-section');
       var basePrice = 55000;
 
-      function formatRp(num) {
-        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      }
-
-      function saveOrderState(subtotal) {
+      function saveOrderState(subtotal, addonsList, addonsExtra, roomType, roomLabel, focusValue, focusLabel) {
         var paketNames = {
           mingguan: 'Paket Rutin Mingguan',
           duamingguan: 'Paket Dua Mingguan',
@@ -278,54 +301,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
         var activeTab = document.querySelector('.freq-tab[aria-selected="true"]');
         var freq = activeTab ? activeTab.getAttribute('data-freq') : 'mingguan';
-        var focusLabel = 'Bersih Menyeluruh (1x Sesi)';
-        if (!focusSection.classList.contains('hidden')) {
-          focusRadios.forEach(function (r) {
-            if (r.checked) {
-              focusLabel = r.value === '20000' ? 'Bersih Total Sekaligus' : 'Sistem Bergantian (Hemat)';
-            }
-          });
-        }
-        var addons = [];
-        addonCbs.forEach(function (cb) {
-          if (cb.checked) {
-            var labelEl = cb.parentElement ? cb.parentElement.querySelector('span') : null;
-            if (labelEl) addons.push(labelEl.textContent.trim());
-          }
+        var cur = store.getOrder();
+        var discount = cur.promoActive === false ? 0 : 5000;
+        store.saveOrder({
+          freq: freq,
+          paketLabel: paketNames[freq] || 'Paket Rutin Mingguan',
+          basePrice: basePrice,
+          roomType: roomType,
+          roomLabel: roomLabel,
+          focusValue: focusValue,
+          focusLabel: focusLabel,
+          addons: addonsList,
+          addonsText: addonsList.length ? addonsList.join(', ') : 'Tidak ada tambahan',
+          addonsExtra: addonsExtra,
+          subtotal: subtotal,
+          discount: discount,
+          total: Math.max(0, subtotal - discount)
         });
-        try {
-          var prev = JSON.parse(localStorage.getItem('ksatriacare_order') || '{}');
-          prev.freq = freq;
-          prev.paketLabel = paketNames[freq] || 'Paket Rutin Mingguan';
-          prev.focusLabel = focusLabel;
-          prev.addonsText = addons.length ? addons.join(', ') : 'Tidak ada tambahan';
-          prev.subtotal = subtotal;
-          prev.discount = 5000;
-          prev.total = Math.max(0, subtotal - 5000);
-          localStorage.setItem('ksatriacare_order', JSON.stringify(prev));
-        } catch (e) {}
       }
 
       function updateTotal() {
+        var roomExtra = 0;
+        var roomType = 'standard';
+        var roomLabel = 'Kamar Kos Standar Mahasiswa';
+        roomRadios.forEach(function (r) {
+          var card = r.closest('.room-option');
+          if (r.checked) {
+            roomExtra = parseInt(r.value, 10) || 0;
+            roomType = r.getAttribute('data-room') || 'standard';
+            roomLabel = r.getAttribute('data-label') || roomLabel;
+            if (card) { card.classList.add('border-electric-navy'); card.classList.remove('border-outline-variant'); }
+          } else if (card) {
+            card.classList.remove('border-electric-navy'); card.classList.add('border-outline-variant');
+          }
+        });
+
         var focusExtra = 0;
+        var focusValue = '0';
+        var focusLabel = 'Bersih Menyeluruh (1x Sesi)';
         if (!focusSection.classList.contains('hidden')) {
           focusRadios.forEach(function (r) {
             var card = r.closest('.focus-option');
             if (r.checked) {
               focusExtra = parseInt(r.value, 10) || 0;
+              focusValue = r.value;
+              focusLabel = r.value === '20000' ? 'Bersih Total Sekaligus' : 'Sistem Bergantian (Hemat)';
               if (card) { card.classList.add('border-electric-navy'); card.classList.remove('border-outline-variant'); }
             } else if (card) {
               card.classList.remove('border-electric-navy'); card.classList.add('border-outline-variant');
             }
           });
         }
+
         var addonsExtra = 0;
+        var addonsList = [];
         addonCbs.forEach(function (cb) {
-          if (cb.checked) addonsExtra += parseInt(cb.getAttribute('data-addon-price'), 10) || 0;
+          if (cb.checked) {
+            addonsExtra += parseInt(cb.getAttribute('data-addon-price'), 10) || 0;
+            var labelEl = cb.parentElement ? cb.parentElement.querySelector('span') : null;
+            if (labelEl) addonsList.push(labelEl.textContent.trim());
+          }
         });
-        var subtotal = basePrice + focusExtra + addonsExtra;
-        totalEl.textContent = formatRp(subtotal) + ' / kunjungan';
-        saveOrderState(subtotal);
+
+        var subtotal = basePrice + roomExtra + focusExtra + addonsExtra;
+        totalEl.textContent = store.formatRp(subtotal) + ' / kunjungan';
+        saveOrderState(subtotal, addonsList, addonsExtra, roomType, roomLabel, focusValue, focusLabel);
       }
 
       function selectFreq(freq) {
@@ -349,25 +389,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateTotal();
       }
 
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () {
-          selectFreq(t.getAttribute('data-freq'));
+      function restoreSaved() {
+        var saved = store.getOrder();
+        var params = new URLSearchParams(window.location.search);
+        var freq = params.get('freq') || saved.freq || 'mingguan';
+
+        roomRadios.forEach(function (r) {
+          r.checked = (r.getAttribute('data-room') === (saved.roomType || 'standard'));
         });
+        focusRadios.forEach(function (r) {
+          r.checked = (r.value === String(saved.focusValue || '0'));
+        });
+        if (Array.isArray(saved.addons)) {
+          addonCbs.forEach(function (cb) {
+            var labelEl = cb.parentElement ? cb.parentElement.querySelector('span') : null;
+            var txt = labelEl ? labelEl.textContent.trim() : '';
+            cb.checked = saved.addons.some(function (a) { return txt.indexOf(a) !== -1 || a.indexOf(txt) !== -1; });
+          });
+        }
+        selectFreq(freq);
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { selectFreq(t.getAttribute('data-freq')); });
       });
-      focusRadios.forEach(function (r) {
-        r.addEventListener('change', updateTotal);
-      });
-      addonCbs.forEach(function (cb) {
-        cb.addEventListener('change', updateTotal);
+      roomRadios.forEach(function (r) { r.addEventListener('change', updateTotal); });
+      focusRadios.forEach(function (r) { r.addEventListener('change', updateTotal); });
+      addonCbs.forEach(function (cb) { cb.addEventListener('change', updateTotal); });
+
+      document.getElementById('reset-paket-btn').addEventListener('click', function () {
+        store.resetOrder();
+        restoreSaved();
       });
 
-      var params = new URLSearchParams(window.location.search);
-      var initialFreq = params.get('freq');
-      if (initialFreq) {
-        selectFreq(initialFreq);
-      } else {
-        updateTotal();
-      }
+      restoreSaved();
     })();
   </script>
 

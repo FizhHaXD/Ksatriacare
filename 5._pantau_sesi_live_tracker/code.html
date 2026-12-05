@@ -120,9 +120,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center justify-between gap-gutter-md">
       <div class="flex flex-col">
         <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pantau Sesi</h1>
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kos H. Malik • Mas Rizky</span>
+        <span id="tracker-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kos H. Malik • Mas Rizky</span>
       </div>
-      <span class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-sm">#KC-ITPLN-042</span>
+      <div class="flex items-center gap-1.5">
+        <a href="../admin.html" class="px-2.5 py-1 rounded-full bg-light-surface-muted text-light-on-surface-variant hover:text-light-primary font-body text-label-sm">Admin</a>
+        <span id="tracker-order-id" class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-sm">#KC-ITPLN-042</span>
+      </div>
     </header>
 
     <!-- Main Content -->
@@ -145,75 +148,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 id="progress-heading" class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Status Pembersihan</h2>
           <button id="advance-stage-btn" type="button" class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-primary font-body text-label-sm hover:opacity-90">Simulasikan Tahap</button>
         </div>
-        <div class="grid grid-cols-3 gap-gutter-sm items-start">
-          <!-- Step 1: Done -->
-          <div class="flex flex-col items-center text-center gap-gutter-xs">
-            <div class="w-9 h-9 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center">
-              <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
-            </div>
-            <span class="font-body text-label-sm text-on-teal-container" data-design-text-token="label-sm">Petugas Tiba</span>
-          </div>
-          <!-- Step 2: Active -->
-          <div class="flex flex-col items-center text-center gap-gutter-xs">
-            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
-              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">cleaning_services</span>
-            </div>
-            <span class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">Sedang Dibersihkan</span>
-          </div>
-          <!-- Step 3: Pending -->
-          <div class="flex flex-col items-center text-center gap-gutter-xs">
-            <div class="w-9 h-9 rounded-full bg-light-surface-muted text-outline flex items-center justify-center border border-outline-variant">
-              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">verified</span>
-            </div>
-            <span class="font-body text-label-sm text-outline" data-design-text-token="label-sm">Selesai</span>
-          </div>
+        <div id="stepper-grid" class="grid grid-cols-3 gap-gutter-sm items-start">
+          <button type="button" data-stage="1" class="step-btn flex flex-col items-center text-center gap-gutter-xs"></button>
+          <button type="button" data-stage="2" class="step-btn flex flex-col items-center text-center gap-gutter-xs"></button>
+          <button type="button" data-stage="3" class="step-btn flex flex-col items-center text-center gap-gutter-xs"></button>
         </div>
       </section>
 
       <!-- Active Safety Status Banner -->
       <article data-component-id="card-teal-safety" data-component-type="card" data-component-variant="filled" class="bg-teal-container border border-clean-teal rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-on-teal-container" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_lock</span>
-          <h2 class="font-headline text-title-sm text-on-teal-container" data-design-text-token="title-sm">Pengawasan Aktif: Barang Berharga Aman</h2>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-teal-container" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_lock</span>
+            <h2 id="tracker-safety-title" class="font-headline text-title-sm text-on-teal-container" data-design-text-token="title-sm">Pengawasan Aktif: Barang Berharga Aman</h2>
+          </div>
         </div>
-        <div class="flex items-center gap-gutter-sm pl-gutter-xl">
-          <span class="material-symbols-outlined text-on-teal-container" style="font-size: 16px;" aria-hidden="true">meeting_room</span>
-          <p class="font-body text-body-sm text-on-teal-container" data-design-text-token="body-sm">Status Pintu Kos: Terbuka Sesuai Aturan</p>
+        <div class="flex items-center justify-between gap-gutter-sm pl-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-teal-container" style="font-size: 16px;" aria-hidden="true">meeting_room</span>
+            <p id="tracker-door-status" class="font-body text-body-sm text-on-teal-container" data-design-text-token="body-sm">Status Pintu Kos: Terbuka Sesuai Aturan</p>
+          </div>
+          <button id="toggle-door-btn" type="button" class="px-2 py-0.5 rounded bg-light-surface-card text-on-teal-container text-[11px] font-semibold shrink-0">Ubah</button>
         </div>
       </article>
 
       <!-- Live Cleaning Checklist -->
       <section aria-labelledby="checklist-heading" class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <h2 id="checklist-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Daftar Tugas Kamar</h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="checklist-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Daftar Tugas Kamar</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Ketuk item untuk update</span>
+        </div>
 
-        <ul class="flex flex-col gap-gutter-md">
-          <!-- Item 1: Checked -->
-          <li class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md">
-              <span class="material-symbols-outlined text-clean-teal" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-              <span class="font-body text-body-md text-light-on-surface-variant line-through text-pretty" data-design-text-token="body-md">Bersihkan debu &amp; sarang laba-laba langit-langit</span>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-teal-container text-on-teal-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Selesai</span>
-          </li>
+        <ul id="tracker-checklist" class="flex flex-col gap-gutter-md"></ul>
+      </section>
 
-          <!-- Item 2: In Progress -->
-          <li class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md">
-              <span class="material-symbols-outlined text-electric-navy" style="font-size: 22px;" aria-hidden="true">autorenew</span>
-              <span class="font-body text-label-lg text-light-on-surface text-pretty" data-design-text-token="label-lg">Sapu &amp; pel lantai kamar kos</span>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Proses</span>
-          </li>
-
-          <!-- Item 3: Pending -->
-          <li class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md">
-              <span class="material-symbols-outlined text-outline" style="font-size: 22px;" aria-hidden="true">radio_button_unchecked</span>
-              <span class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Sikat lantai &amp; kloset kamar mandi</span>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-muted text-light-on-surface-variant font-body text-label-sm shrink-0" data-design-text-token="label-sm">Menunggu</span>
-          </li>
-        </ul>
+      <!-- Rating Card (shown when Selesai) -->
+      <section id="rating-card" class="hidden bg-light-surface-card border border-electric-navy rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface">Sesi Selesai! Beri Rating Petugas</h2>
+        <div class="flex items-center gap-2" id="star-buttons">
+          <button type="button" data-star="1" class="star-btn text-2xl text-outline">★</button>
+          <button type="button" data-star="2" class="star-btn text-2xl text-outline">★</button>
+          <button type="button" data-star="3" class="star-btn text-2xl text-outline">★</button>
+          <button type="button" data-star="4" class="star-btn text-2xl text-outline">★</button>
+          <button type="button" data-star="5" class="star-btn text-2xl text-outline">★</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span id="rating-status-text" class="font-body text-body-sm text-light-on-surface-variant">Pilih bintang untuk menilai layanan</span>
+          <a href="../2._pilih_paket_configurator/code.html" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary text-xs font-semibold">Pesan Lagi</a>
+        </div>
       </section>
 
     </main>
@@ -254,51 +236,211 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <!-- Emergency Modal -->
+  <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-light-on-surface/50">
+    <div class="w-full max-w-md md:max-w-lg bg-light-surface-card rounded-t-xl border-t border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="help-modal-title" class="font-headline text-title-md text-error">Pusat Bantuan &amp; Keamanan Kos</h2>
+        <button id="close-help-modal" type="button" class="w-8 h-8 rounded-full bg-light-surface-muted flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:18px;">close</span></button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Tim Pengawas KsatriaCare ITPLN siap membantu jika ada kendala pintu kos, barang berharga, atau ketidaksesuaian jadwal.</p>
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <a id="emergency-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-gutter-md rounded-md bg-light-primary text-light-on-primary text-center font-body text-label-lg">Hubungi Pengawas ITPLN (24/7)</a>
+        <button id="cancel-session-btn" type="button" class="w-full py-gutter-sm rounded-md border border-error text-error font-body text-label-md hover:bg-error-container">Hentikan / Batalkan Sesi Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../ksatriacare-store.js"></script>
   <script>
     (function () {
+      var store = window.KsatriaStore;
       var params = new URLSearchParams(window.location.search);
+      var curOrder = store.getOrder();
+      var targetId = params.get('orderId') || curOrder.orderId || '#KC-ITPLN-042';
+      var session = store.findQueueOrder(targetId) || {
+        id: targetId,
+        kos: curOrder.kosName || 'Kos H. Malik',
+        cleaner: curOrder.cleanerName || 'Mas Rizky',
+        rules: curOrder.rules || 'Mode Ditunggu + Pintu Terbuka',
+        status: 'berlangsung',
+        stage: 2,
+        checklist: ['done', 'process', 'pending'],
+        rating: 0
+      };
+
+      document.getElementById('tracker-subtitle').textContent = session.kos + ' • ' + session.cleaner;
+      document.getElementById('tracker-order-id').textContent = session.id;
+
       var bookedBanner = document.getElementById('booked-banner');
       var dismissBooked = document.getElementById('dismiss-booked');
       if (params.get('booked') === '1' && bookedBanner) {
         bookedBanner.classList.remove('hidden');
       }
       if (dismissBooked && bookedBanner) {
-        dismissBooked.addEventListener('click', function () {
-          bookedBanner.classList.add('hidden');
-        });
+        dismissBooked.addEventListener('click', function () { bookedBanner.classList.add('hidden'); });
       }
 
       var toast = document.getElementById('tracker-toast');
       var toastText = document.getElementById('tracker-toast-text');
-      var chatBtn = document.getElementById('chat-cleaner-btn');
-      var helpBtn = document.getElementById('help-btn');
-
       function showToast(msg) {
         toastText.textContent = msg;
         toast.classList.remove('hidden');
-        setTimeout(function () { toast.classList.add('hidden'); }, 3000);
+        setTimeout(function () { toast.classList.add('hidden'); }, 2800);
       }
 
-      if (chatBtn) {
-        chatBtn.addEventListener('click', function () {
-          showToast('Membuka obrolan WhatsApp dengan Mas Rizky...');
+      var taskTitles = [
+        'Bersihkan debu & sarang laba-laba langit-langit',
+        'Sapu & pel lantai kamar kos',
+        'Sikat lantai & kloset kamar mandi'
+      ];
+
+      function renderStepper() {
+        var stage = session.stage || 2;
+        var steps = [
+          { num: 1, icon: 'check', label: 'Petugas Tiba' },
+          { num: 2, icon: 'cleaning_services', label: 'Sedang Dibersihkan' },
+          { num: 3, icon: 'verified', label: 'Selesai' }
+        ];
+        document.querySelectorAll('.step-btn').forEach(function (btn, i) {
+          var st = steps[i];
+          var isDone = st.num < stage || (stage === 3 && st.num === 3);
+          var isActive = st.num === stage && stage < 3;
+          var circleCls = isDone
+            ? 'bg-teal-container text-on-teal-container'
+            : (isActive ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-muted text-outline border border-outline-variant');
+          var txtCls = isDone ? 'text-on-teal-container' : (isActive ? 'text-light-primary' : 'text-outline');
+          var iconName = isDone && st.num < 3 ? 'check' : st.icon;
+          btn.innerHTML =
+            '<div class="w-9 h-9 rounded-full ' + circleCls + ' flex items-center justify-center">' +
+              '<span class="material-symbols-outlined" style="font-size: 20px;">' + iconName + '</span>' +
+            '</div>' +
+            '<span class="font-body text-label-sm ' + txtCls + '">' + st.label + '</span>';
         });
+
+        var ratingCard = document.getElementById('rating-card');
+        if (stage >= 3) {
+          ratingCard.classList.remove('hidden');
+        } else {
+          ratingCard.classList.add('hidden');
+        }
       }
-      if (helpBtn) {
-        helpBtn.addEventListener('click', function () {
-          showToast('Tim Keamanan KsatriaCare ITPLN siap dihubungi 24/7.');
+
+      function renderChecklist() {
+        var list = session.checklist || ['done', 'process', 'pending'];
+        var ul = document.getElementById('tracker-checklist');
+        ul.innerHTML = taskTitles.map(function (title, idx) {
+          var st = list[idx] || 'pending';
+          var icon = st === 'done' ? 'check_circle' : (st === 'process' ? 'autorenew' : 'radio_button_unchecked');
+          var iconCol = st === 'done' ? 'text-clean-teal' : (st === 'process' ? 'text-electric-navy' : 'text-outline');
+          var txtCls = st === 'done' ? 'text-light-on-surface-variant line-through' : (st === 'process' ? 'font-semibold text-light-on-surface' : 'text-light-on-surface-variant');
+          var badge = st === 'done' ? 'Selesai' : (st === 'process' ? 'Proses' : 'Menunggu');
+          var badgeCls = st === 'done' ? 'bg-teal-container text-on-teal-container' : (st === 'process' ? 'bg-light-primary-container text-light-on-primary-container' : 'bg-light-surface-muted text-light-on-surface-variant');
+          return (
+            '<li>' +
+              '<button type="button" data-task-idx="' + idx + '" class="w-full flex items-center justify-between gap-gutter-md text-left hover:opacity-90">' +
+                '<div class="flex items-center gap-gutter-md">' +
+                  '<span class="material-symbols-outlined ' + iconCol + '" style="font-size: 22px;">' + icon + '</span>' +
+                  '<span class="font-body text-body-md ' + txtCls + ' text-pretty">' + title + '</span>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-gutter-xs rounded-full ' + badgeCls + ' font-body text-label-sm shrink-0">' + badge + '</span>' +
+              '</button>' +
+            '</li>'
+          );
+        }).join('');
+
+        ul.querySelectorAll('[data-task-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = parseInt(btn.getAttribute('data-task-idx'), 10);
+            var cur = session.checklist[i] || 'pending';
+            session.checklist[i] = cur === 'pending' ? 'process' : (cur === 'process' ? 'done' : 'pending');
+            var allDone = session.checklist.every(function (x) { return x === 'done'; });
+            var anyActive = session.checklist.some(function (x) { return x === 'process' || x === 'done'; });
+            session.stage = allDone ? 3 : (anyActive ? 2 : 1);
+            session.status = allDone ? 'selesai' : (anyActive ? 'berlangsung' : 'menunggu');
+            store.updateQueueOrder(session.id, { checklist: session.checklist, stage: session.stage, status: session.status });
+            renderStepper();
+            renderChecklist();
+          });
         });
       }
 
-      var advanceBtn = document.getElementById('advance-stage-btn');
-      var currentStage = 2;
-      if (advanceBtn) {
-        advanceBtn.addEventListener('click', function () {
-          currentStage = currentStage >= 3 ? 1 : currentStage + 1;
-          var labels = ['Petugas Tiba di Kos', 'Sedang Dibersihkan', 'Sesi Pembersihan Selesai!'];
-          showToast('Status diperbarui: ' + labels[currentStage - 1]);
+      function renderStars() {
+        var r = session.rating || 0;
+        document.querySelectorAll('.star-btn').forEach(function (b) {
+          var v = parseInt(b.getAttribute('data-star'), 10);
+          b.className = 'star-btn text-2xl ' + (v <= r ? 'text-lightning-amber' : 'text-outline');
         });
+        document.getElementById('rating-status-text').textContent = r > 0 ? 'Terima kasih! Penilaian ' + r + '★ tersimpan.' : 'Pilih bintang untuk menilai layanan';
       }
+
+      document.querySelectorAll('.star-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          session.rating = parseInt(b.getAttribute('data-star'), 10);
+          store.updateQueueOrder(session.id, { rating: session.rating });
+          renderStars();
+          showToast('Rating ' + session.rating + '★ tersimpan untuk ' + session.cleaner);
+        });
+      });
+
+      document.querySelectorAll('.step-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var st = parseInt(btn.getAttribute('data-stage'), 10);
+          setStage(st);
+        });
+      });
+
+      function setStage(st) {
+        session.stage = st;
+        session.status = st === 3 ? 'selesai' : (st === 2 ? 'berlangsung' : 'menunggu');
+        if (st === 1) session.checklist = ['process', 'pending', 'pending'];
+        if (st === 2) session.checklist = ['done', 'process', 'pending'];
+        if (st === 3) session.checklist = ['done', 'done', 'done'];
+        store.updateQueueOrder(session.id, { stage: session.stage, status: session.status, checklist: session.checklist });
+        renderStepper();
+        renderChecklist();
+        var labels = ['Petugas Tiba di Kos', 'Sedang Dibersihkan', 'Sesi Pembersihan Selesai!'];
+        showToast('Status diperbarui: ' + labels[st - 1]);
+      }
+
+      document.getElementById('advance-stage-btn').addEventListener('click', function () {
+        var next = (session.stage || 2) >= 3 ? 1 : (session.stage || 2) + 1;
+        setStage(next);
+      });
+
+      var doorOpen = true;
+      document.getElementById('toggle-door-btn').addEventListener('click', function () {
+        doorOpen = !doorOpen;
+        document.getElementById('tracker-door-status').textContent = doorOpen
+          ? 'Status Pintu Kos: Terbuka Sesuai Aturan'
+          : 'Status Pintu Kos: Mahasiswa di Dalam (Ditunggu)';
+        showToast('Status keamanan pintu diperbarui');
+      });
+
+      document.getElementById('chat-cleaner-btn').addEventListener('click', function () {
+        var msg = 'Halo ' + session.cleaner + ', saya penghuni ' + session.kos + ' (Order ' + session.id + ').';
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function () {});
+        showToast('Membuka obrolan WA dengan ' + session.cleaner + ' (pesan disalin)');
+        window.open(store.buildWaUrl(msg), '_blank', 'noopener,noreferrer');
+      });
+
+      var helpModal = document.getElementById('help-modal');
+      document.getElementById('help-btn').addEventListener('click', function () {
+        document.getElementById('emergency-wa-link').href = store.buildWaUrl('DARURAT KsatriaCare Order ' + session.id + ' di ' + session.kos);
+        helpModal.classList.remove('hidden');
+      });
+      document.getElementById('close-help-modal').addEventListener('click', function () { helpModal.classList.add('hidden'); });
+      helpModal.addEventListener('click', function (e) { if (e.target === helpModal) helpModal.classList.add('hidden'); });
+      document.getElementById('cancel-session-btn').addEventListener('click', function () {
+        store.deleteQueueOrder(session.id);
+        helpModal.classList.add('hidden');
+        showToast('Sesi ' + session.id + ' dibatalkan');
+        setTimeout(function () { window.location.href = '../1._beranda_home_dashboard/code.html'; }, 900);
+      });
+
+      renderStepper();
+      renderChecklist();
+      renderStars();
     })();
   </script>
 

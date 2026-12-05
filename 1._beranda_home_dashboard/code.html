@@ -129,24 +129,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kebersihan Kos Mahasiswa</span>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <a href="../index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-muted text-light-on-surface-variant hover:text-light-primary font-body text-label-sm transition-colors">
             <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">arrow_back</span>
             <span>Landing</span>
           </a>
-          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-teal-container text-on-teal-container font-body text-label-sm">
+          <a href="../admin.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary-container text-light-primary hover:opacity-90 font-body text-label-sm transition-colors">
+            <span>Admin</span>
+          </a>
+          <button id="status-ready-btn" type="button" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-teal-container text-on-teal-container font-body text-label-sm hover:opacity-90">
             <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">verified_user</span>
             <span data-design-text-token="label-sm">Siap Jalan</span>
-          </span>
+          </button>
         </div>
       </div>
 
       <div class="flex flex-col gap-gutter-xs">
-        <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Halo, Fadlan 👋</h1>
-        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container self-start">
-          <span class="material-symbols-outlined text-electric-navy" style="font-size: 16px;" aria-hidden="true">location_on</span>
-          <span class="font-body text-label-md" data-design-text-token="label-md">Area Kampus ITPLN • Kos H. Malik (&lt; 10 mnt)</span>
+        <div class="flex items-center justify-between gap-2">
+          <h1 id="home-greeting" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Halo, Fadlan 👋</h1>
+          <button id="open-profile-modal" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-primary text-xs font-semibold">
+            <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">edit</span>
+            <span>Ubah Nama/Kos</span>
+          </button>
         </div>
+        <button id="open-location-modal" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container self-start hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-electric-navy" style="font-size: 16px;" aria-hidden="true">location_on</span>
+          <span id="home-location-text" class="font-body text-label-md" data-design-text-token="label-md">Area Kampus ITPLN • Kos H. Malik (&lt; 10 mnt)</span>
+        </button>
       </div>
     </header>
 
@@ -295,38 +304,192 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">close</span>
           </button>
         </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="wa-input-nama" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Nama</label>
+            <input id="wa-input-nama" type="text" value="Fadlan" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+          </div>
+          <div>
+            <label for="wa-input-kos" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Nama Kos</label>
+            <input id="wa-input-kos" type="text" value="Kos H. Malik" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="wa-input-paket" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Paket</label>
+            <select id="wa-input-paket" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+              <option value="mingguan">Mingguan (Rp 55.000)</option>
+              <option value="duamingguan">Dua Mingguan (Rp 65.000)</option>
+              <option value="sekalipanggil">Sekali Panggil (Rp 75.000)</option>
+            </select>
+          </div>
+          <div>
+            <label for="wa-input-jam" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Jam</label>
+            <select id="wa-input-jam" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+              <option value="15:00 WIB">15:00 WIB</option>
+              <option value="16:30 WIB">16:30 WIB</option>
+              <option value="19:00 WIB">19:00 WIB</option>
+            </select>
+          </div>
+        </div>
         <div class="p-gutter-md rounded-md bg-light-surface-muted border border-outline-variant">
           <p id="wa-template-text" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
-            Halo KsatriaCare, saya mahasiswa ITPLN di Kos H. Malik mau pesan Paket Rutin Mingguan (Rp 55.000) untuk jadwal besok jam 15:00 WIB sepulang kuliah.
+            Halo KsatriaCare, saya Fadlan mahasiswa ITPLN di Kos H. Malik mau pesan Paket Rutin Mingguan (Rp 55.000) untuk jadwal besok jam 15:00 WIB sepulang kuliah.
           </p>
         </div>
-        <div class="grid grid-cols-1 gap-gutter-sm">
-          <button id="launch-wa-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-whatsapp-container text-on-whatsapp-container border border-whatsapp-green font-body text-label-lg">
-            <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;" aria-hidden="true">send</span>
-            <span data-design-text-token="label-lg">Buka WhatsApp</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="launch-wa-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-whatsapp-container text-on-whatsapp-container border border-whatsapp-green font-body text-label-md">
+            <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;" aria-hidden="true">content_copy</span>
+            <span>Salin &amp; Kirim</span>
           </button>
+          <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-md">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">send</span>
+            <span>Buka WhatsApp</span>
+          </a>
         </div>
+        <button id="wa-to-app-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md border border-outline-variant text-light-primary font-body text-label-md hover:bg-light-primary-container">
+          <span>Simpan Data &amp; Atur Jadwal di Aplikasi →</span>
+        </button>
         <p id="wa-feedback" class="hidden font-body text-label-md text-on-teal-container bg-teal-container px-gutter-md py-gutter-sm rounded-md text-center" data-design-text-token="label-md">
           Template pesan siap dikirim ke Admin KsatriaCare ITPLN!
         </p>
       </div>
     </div>
 
+    <!-- Edit Student Profile & Kos Modal -->
+    <div id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" class="hidden fixed inset-0 z-40 flex items-end justify-center bg-light-on-surface/50">
+      <form id="profile-form" class="w-full max-w-md md:max-w-lg bg-light-surface-card rounded-t-xl border-t border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="profile-modal-title" class="font-headline text-title-md text-light-on-surface">Profil &amp; Lokasi Kos ITPLN</h2>
+          <button id="close-profile-modal" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-full bg-light-surface-muted flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div>
+          <label for="prof-nama" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Nama Mahasiswa</label>
+          <input id="prof-nama" type="text" required class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+        <div>
+          <label for="prof-kos" class="block font-body text-label-sm text-light-on-surface-variant mb-1">Nama Kos / Nomor Kamar</label>
+          <input id="prof-kos" type="text" required class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+        <button type="submit" class="w-full py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-95">Simpan Data Kos</button>
+      </form>
+    </div>
+
+    <!-- Home Toast -->
+    <div id="home-toast" role="status" class="hidden fixed bottom-20 left-4 right-4 z-40 max-w-md mx-auto bg-light-on-surface text-light-surface px-gutter-lg py-gutter-md rounded-md text-center font-body text-label-md"></div>
+
   </div>
 
+  <script src="../ksatriacare-store.js"></script>
   <script>
     (function () {
+      var store = window.KsatriaStore;
+      var order = store.getOrder();
+
+      var greetingEl = document.getElementById('home-greeting');
+      var locTextEl = document.getElementById('home-location-text');
+      var homeToast = document.getElementById('home-toast');
+
+      function showHomeToast(msg) {
+        if (!homeToast) return;
+        homeToast.textContent = msg;
+        homeToast.classList.remove('hidden');
+        setTimeout(function () { homeToast.classList.add('hidden'); }, 2600);
+      }
+
+      function renderProfile() {
+        order = store.getOrder();
+        if (greetingEl) greetingEl.textContent = 'Halo, ' + (order.studentName || 'Fadlan') + ' 👋';
+        if (locTextEl) locTextEl.textContent = 'Area Kampus ITPLN • ' + (order.kosName || 'Kos H. Malik') + ' (< 10 mnt)';
+      }
+
+      // Persist selected package when clicking any package link
+      document.querySelectorAll('a[href*="2._pilih_paket_configurator"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var href = link.getAttribute('href') || '';
+          var m = href.match(/freq=([a-z]+)/);
+          if (m && m[1]) {
+            var prices = { mingguan: 55000, duamingguan: 65000, sekalipanggil: 75000 };
+            var names = { mingguan: 'Paket Rutin Mingguan', duamingguan: 'Paket Dua Mingguan', sekalipanggil: 'Sekali Panggil (On-Demand)' };
+            store.saveOrder({ freq: m[1], basePrice: prices[m[1]] || 55000, paketLabel: names[m[1]] || 'Paket Rutin Mingguan' });
+          }
+        });
+      });
+
+      var statusBtn = document.getElementById('status-ready-btn');
+      if (statusBtn) {
+        statusBtn.addEventListener('click', function () {
+          var ready = store.getCleaners().filter(function (c) { return c.status === 'Siap Jalan'; }).length;
+          showHomeToast(ready + ' petugas area ITPLN siap jalan (< 10 menit)');
+        });
+      }
+
+      // Edit Profile / Kos Modal
+      var profModal = document.getElementById('profile-modal');
+      var profNama = document.getElementById('prof-nama');
+      var profKos = document.getElementById('prof-kos');
+      function openProfileModal() {
+        order = store.getOrder();
+        if (profNama) profNama.value = order.studentName || 'Fadlan';
+        if (profKos) profKos.value = order.kosName || 'Kos H. Malik';
+        profModal.classList.remove('hidden');
+      }
+      document.getElementById('open-profile-modal').addEventListener('click', openProfileModal);
+      document.getElementById('open-location-modal').addEventListener('click', openProfileModal);
+      document.getElementById('close-profile-modal').addEventListener('click', function () { profModal.classList.add('hidden'); });
+      profModal.addEventListener('click', function (e) { if (e.target === profModal) profModal.classList.add('hidden'); });
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        store.saveOrder({
+          studentName: profNama.value.trim() || 'Fadlan',
+          kosName: profKos.value.trim() || 'Kos H. Malik'
+        });
+        renderProfile();
+        profModal.classList.add('hidden');
+        showHomeToast('Profil & lokasi kos diperbarui!');
+      });
+
+      // WhatsApp Modal
       var modal = document.getElementById('wa-modal');
       var openBtn = document.getElementById('open-wa-modal');
       var closeBtn = document.getElementById('close-wa-modal');
       var launchBtn = document.getElementById('launch-wa-btn');
       var feedback = document.getElementById('wa-feedback');
+      var waNama = document.getElementById('wa-input-nama');
+      var waKos = document.getElementById('wa-input-kos');
+      var waPaket = document.getElementById('wa-input-paket');
+      var waJam = document.getElementById('wa-input-jam');
+      var waTemplate = document.getElementById('wa-template-text');
+      var waDirect = document.getElementById('wa-direct-link');
+
+      function updateWaText() {
+        var paketMap = {
+          mingguan: { label: 'Paket Rutin Mingguan', price: 55000 },
+          duamingguan: { label: 'Paket Dua Mingguan', price: 65000 },
+          sekalipanggil: { label: 'Sekali Panggil (On-Demand)', price: 75000 }
+        };
+        var p = paketMap[waPaket.value] || paketMap.mingguan;
+        var msg = 'Halo KsatriaCare, saya ' + (waNama.value.trim() || 'Fadlan') + ' mahasiswa ITPLN di ' + (waKos.value.trim() || 'Kos H. Malik') + ' mau pesan ' + p.label + ' (' + store.formatRp(p.price) + ') untuk jadwal besok jam ' + waJam.value + ' sepulang kuliah.';
+        waTemplate.textContent = msg;
+        waDirect.href = store.buildWaUrl(msg);
+      }
 
       if (openBtn && modal) {
         openBtn.addEventListener('click', function () {
+          order = store.getOrder();
+          waNama.value = order.studentName || 'Fadlan';
+          waKos.value = order.kosName || 'Kos H. Malik';
+          waPaket.value = order.freq || 'mingguan';
+          updateWaText();
           modal.classList.remove('hidden');
         });
       }
+      [waNama, waKos, waPaket, waJam].forEach(function (el) {
+        if (el) el.addEventListener('input', updateWaText);
+        if (el) el.addEventListener('change', updateWaText);
+      });
       if (closeBtn && modal) {
         closeBtn.addEventListener('click', function () {
           modal.classList.add('hidden');
@@ -335,14 +498,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       if (launchBtn && feedback) {
         launchBtn.addEventListener('click', function () {
-          var textEl = document.getElementById('wa-template-text');
-          var msg = textEl ? textEl.textContent.trim() : '';
-          if (navigator.clipboard && msg) {
-            navigator.clipboard.writeText(msg).catch(function () {});
-          }
+          var msg = waTemplate ? waTemplate.textContent.trim() : '';
+          if (navigator.clipboard && msg) navigator.clipboard.writeText(msg).catch(function () {});
           feedback.classList.remove('hidden');
         });
       }
+      document.getElementById('wa-to-app-btn').addEventListener('click', function () {
+        var prices = { mingguan: 55000, duamingguan: 65000, sekalipanggil: 75000 };
+        var names = { mingguan: 'Paket Rutin Mingguan', duamingguan: 'Paket Dua Mingguan', sekalipanggil: 'Sekali Panggil (On-Demand)' };
+        store.saveOrder({
+          studentName: waNama.value.trim() || 'Fadlan',
+          kosName: waKos.value.trim() || 'Kos H. Malik',
+          freq: waPaket.value,
+          basePrice: prices[waPaket.value] || 55000,
+          paketLabel: names[waPaket.value] || 'Paket Rutin Mingguan',
+          timeLabel: waJam.value
+        });
+        window.location.href = '../2._pilih_paket_configurator/code.html?freq=' + encodeURIComponent(waPaket.value);
+      });
       if (modal) {
         modal.addEventListener('click', function (e) {
           if (e.target === modal) {
@@ -351,6 +524,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       }
+
+      renderProfile();
     })();
   </script>
 
