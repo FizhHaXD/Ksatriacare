@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal &amp; Keamanan — KsatriaCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-navy': '#1E3A8A',
+        'lightning-amber': '#F59E0B',
+        'on-lightning-amber': '#2A1700',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#472A00',
+        'clean-teal': '#0D9488',
+        'on-clean-teal': '#00201D',
+        'teal-container': '#CCFBF1',
+        'on-teal-container': '#003732',
+        'whatsapp-green': '#16A34A',
+        'whatsapp-container': '#F0FDF4',
+        'on-whatsapp-container': '#14532D',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF0FF',
+        'light-on-primary-container': '#05297A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#F1F5F9',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes slideInFromRight {
+      from { opacity: 0.4; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .page-enter { animation: slideInFromRight 240ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md md:max-w-lg mx-auto bg-light-surface flex flex-col page-enter md:border-x md:border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 px-page-margin py-gutter-md bg-light-surface-card border-b border-outline-variant flex items-center gap-gutter-md">
+      <a href="../2._pilih_paket_configurator/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Pilih Paket" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-outline-variant text-light-on-surface hover:bg-light-surface-muted transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jadwal &amp; Keamanan</h1>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Langkah 2 dari 3 • Waktu &amp; Protokol Kos</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Flexible Post-Class Time Picker -->
+      <section aria-labelledby="schedule-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="schedule-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pilih Hari &amp; Jam Kos</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sesuai jam kuliah</span>
+        </div>
+
+        <!-- Date Strip -->
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" class="date-chip flex flex-col items-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md bg-light-surface-card border border-outline-variant text-light-on-surface-variant">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Hari Ini</span>
+            <span class="font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">4 Des</span>
+          </button>
+          <button type="button" class="date-chip flex flex-col items-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md bg-light-primary text-light-on-primary border border-electric-navy">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Besok</span>
+            <span class="font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">5 Des</span>
+          </button>
+          <button type="button" class="date-chip flex flex-col items-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md bg-light-surface-card border border-outline-variant text-light-on-surface-variant">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Sabtu</span>
+            <span class="font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">6 Des</span>
+          </button>
+          <button type="button" class="date-chip flex flex-col items-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md bg-light-surface-card border border-outline-variant text-light-on-surface-variant">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Minggu</span>
+            <span class="font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">7 Des</span>
+          </button>
+        </div>
+
+        <!-- Quick Time Chips -->
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="time-chip px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-electric-navy font-body text-label-md tabular-nums">
+            <span data-design-text-token="label-md">15:00 • Sepulang Kuliah</span>
+          </button>
+          <button type="button" class="time-chip px-gutter-md py-gutter-sm rounded-full bg-light-surface-card text-light-on-surface border border-outline-variant font-body text-label-md tabular-nums">
+            <span data-design-text-token="label-md">16:30</span>
+          </button>
+          <button type="button" class="time-chip px-gutter-md py-gutter-sm rounded-full bg-light-surface-card text-light-on-surface border border-outline-variant font-body text-label-md tabular-nums">
+            <span data-design-text-token="label-md">19:00</span>
+          </button>
+          <button type="button" class="time-chip px-gutter-md py-gutter-sm rounded-full bg-light-surface-card text-light-on-surface border border-outline-variant font-body text-label-md">
+            <span data-design-text-token="label-md">Sabtu Pagi</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Valuables Supervision Mode -->
+      <section aria-labelledby="supervision-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="supervision-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mode Pengawasan Barang Berharga</h2>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <label class="supervision-card flex items-start gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-card border border-electric-navy cursor-pointer transition-colors">
+            <input type="radio" name="supervision" value="ditunggu" checked class="mt-0.5 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Mode Ditunggu Sambil Nugas</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-teal-container text-on-teal-container font-body text-label-sm" data-design-text-token="label-sm">Direkomendasikan</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Kamu tetap di kamar; laptop, HP, dan dompet tetap dalam pengawasanmu.
+              </p>
+            </div>
+          </label>
+
+          <label class="supervision-card flex items-start gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-card border border-outline-variant cursor-pointer transition-colors">
+            <input type="radio" name="supervision" value="diamankan" class="mt-0.5 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Barang Berharga Sudah Diamankan</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Checklist: Laptop, Dompet &amp; Ponsel sudah disimpan di lemari terkunci.
+              </p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Kos House Rules Toggles -->
+      <section aria-labelledby="rules-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="rules-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Protokol &amp; Tata Tertib Kos</h2>
+        <div class="bg-light-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Pintu kamar terbuka sedikit selama pembersihan (Sesuai aturan kos)</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
+          </label>
+          <div class="border-t border-outline-variant"></div>
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Wajib petugas terverifikasi area ITPLN &amp; tidak menginap</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy shrink-0">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 max-w-md md:max-w-lg mx-auto bg-light-surface-card border-t border-outline-variant px-page-margin py-gutter-md">
+      <a href="../4._konfirmasi_pesanan/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95">
+        <span data-design-text-token="label-lg">Lanjut ke Konfirmasi</span>
+        <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var selectedDate = 'Besok (5 Des)';
+      var selectedTime = '15:00 WIB';
+
+      function saveSchedule() {
+        var sup = document.querySelector('input[name="supervision"]:checked');
+        var supText = sup && sup.value === 'diamankan' ? 'Barang Diamankan' : 'Mode Ditunggu';
+        var doorCb = document.querySelector('input[type="checkbox"]');
+        var doorText = doorCb && doorCb.checked ? ' + Pintu Terbuka' : '';
+        try {
+          var prev = JSON.parse(localStorage.getItem('ksatriacare_order') || '{}');
+          prev.schedule = selectedDate + ', ' + selectedTime;
+          prev.rules = supText + doorText;
+          localStorage.setItem('ksatriacare_order', JSON.stringify(prev));
+        } catch (e) {}
+      }
+
+      var dateChips = document.querySelectorAll('.date-chip');
+      dateChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          dateChips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
+            c.classList.add('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
+          });
+          chip.classList.remove('bg-light-surface-card', 'text-light-on-surface-variant', 'border-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-electric-navy');
+          var spans = chip.querySelectorAll('span');
+          selectedDate = spans.length >= 2 ? spans[0].textContent.trim() + ' (' + spans[1].textContent.trim() + ')' : chip.textContent.trim();
+          saveSchedule();
+        });
+      });
+
+      var timeChips = document.querySelectorAll('.time-chip');
+      timeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          timeChips.forEach(function (c) {
+            c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
+            c.classList.add('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
+          });
+          chip.classList.remove('bg-light-surface-card', 'text-light-on-surface', 'border-outline-variant');
+          chip.classList.add('bg-light-primary-container', 'text-light-on-primary-container', 'border-electric-navy');
+          selectedTime = chip.textContent.trim().split('•')[0].trim();
+          if (selectedTime.indexOf(':') !== -1) selectedTime += ' WIB';
+          saveSchedule();
+        });
+      });
+
+      document.querySelectorAll('input[name="supervision"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.supervision-card').forEach(function (card) {
+            card.classList.remove('border-electric-navy');
+            card.classList.add('border-outline-variant');
+          });
+          var activeCard = radio.closest('.supervision-card');
+          if (activeCard) {
+            activeCard.classList.remove('border-outline-variant');
+            activeCard.classList.add('border-electric-navy');
+          }
+          saveSchedule();
+        });
+      });
+
+      document.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener('change', saveSchedule);
+      });
+
+      saveSchedule();
+    })();
+  </script>
+
+
+</body></html>

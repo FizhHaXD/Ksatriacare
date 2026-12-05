@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KsatriaCare — Jasa Kebersihan Kos Mahasiswa ITPLN</title>
+  <meta name="description" content="Layanan kebersihan kamar kos terpercaya khusus mahasiswa Institut Teknologi PLN (ITPLN). Petugas terverifikasi, jadwal fleksibel sepulang kuliah, harga mahasiswa mulai Rp 55.000.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-navy': '#1E3A8A',
+            'lightning-amber': '#F59E0B',
+            'on-lightning-amber': '#2A1700',
+            'amber-container': '#FEF3C7',
+            'on-amber-container': '#472A00',
+            'clean-teal': '#0D9488',
+            'on-clean-teal': '#00201D',
+            'teal-container': '#CCFBF1',
+            'on-teal-container': '#003732',
+            'whatsapp-green': '#16A34A',
+            'whatsapp-container': '#F0FDF4',
+            'on-whatsapp-container': '#14532D',
+            'outline': '#64748B',
+            'outline-variant': '#E2E8F0',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#410002',
+            'light-primary': '#1E3A8A',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EFF0FF',
+            'light-on-primary-container': '#05297A',
+            'light-secondary': '#006A61',
+            'light-on-secondary': '#FFFFFF',
+            'light-surface': '#F8FAFC',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-muted': '#F1F5F9',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#475569',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', 'sans-serif'],
+            'title': ['"Wix Madefor Display"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Wix+Madefor+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-primary">
+
+  <!-- Sticky Responsive Navbar -->
+  <header class="sticky top-0 z-40 bg-light-surface-card/95 backdrop-blur border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary relative transition-transform duration-150 group-hover:scale-105" aria-hidden="true">
+          <span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: 'FILL' 1;">shield</span>
+          <span class="material-symbols-outlined text-lightning-amber absolute" style="font-size: 14px; font-variation-settings: 'FILL' 1;">bolt</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline font-bold text-base text-light-primary tracking-tight leading-tight">KsatriaCare</span>
+          <span class="text-[11px] font-medium text-light-on-surface-variant leading-tight">Kebersihan Kos ITPLN</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Navigasi Landing Page" class="hidden md:flex items-center gap-6 text-sm font-semibold text-light-on-surface-variant">
+        <a href="#layanan" class="hover:text-light-primary transition-colors">Paket &amp; Harga</a>
+        <a href="#keamanan" class="hover:text-light-primary transition-colors">Protokol Aman</a>
+        <a href="#tracker" class="hover:text-light-primary transition-colors">Pantau Sesi</a>
+        <a href="#faq" class="hover:text-light-primary transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTAs -->
+      <div class="hidden md:flex items-center gap-2.5">
+        <a href="1._beranda_home_dashboard/code.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant bg-light-surface-card text-light-primary text-sm font-semibold hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">smartphone</span>
+          <span>Buka App</span>
+        </a>
+        <button type="button" data-open-wa class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold hover:opacity-95 transition-opacity">
+          <span>Pesan Cepat</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi" class="md:hidden w-10 h-10 rounded-md border border-outline-variant bg-light-surface-card flex items-center justify-center text-light-on-surface hover:bg-light-surface-muted">
+        <span id="mobile-menu-icon" class="material-symbols-outlined" style="font-size: 22px;">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-light-surface-card px-4 py-4 flex flex-col gap-3">
+      <a href="#layanan" class="mobile-nav-link py-2 text-sm font-semibold text-light-on-surface hover:text-light-primary">Paket &amp; Harga</a>
+      <a href="#keamanan" class="mobile-nav-link py-2 text-sm font-semibold text-light-on-surface hover:text-light-primary">Protokol Aman</a>
+      <a href="#tracker" class="mobile-nav-link py-2 text-sm font-semibold text-light-on-surface hover:text-light-primary">Pantau Sesi</a>
+      <a href="#faq" class="mobile-nav-link py-2 text-sm font-semibold text-light-on-surface hover:text-light-primary">FAQ</a>
+      <div class="pt-2 border-t border-outline-variant grid grid-cols-2 gap-2.5">
+        <a href="1._beranda_home_dashboard/code.html" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-outline-variant bg-light-surface-card text-light-primary text-sm font-semibold">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">smartphone</span>
+          <span>Buka App</span>
+        </a>
+        <button type="button" data-open-wa class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold">
+          <span>Pesan Cepat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-outline-variant bg-light-surface-card">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 flex flex-col gap-5 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container self-start text-xs sm:text-sm font-semibold">
+            <span class="material-symbols-outlined text-electric-navy" style="font-size: 16px;" aria-hidden="true">location_on</span>
+            <span>Khusus Area Kampus ITPLN &amp; Duri Kosambi (&lt; 10 menit)</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] lg:leading-[1.15] tracking-tight text-light-on-surface text-balance">
+            Kamar Kos Bersih Bebas Debu, <span class="text-electric-navy">Tanpa Ganggu Jadwal Kuliah.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-light-on-surface-variant leading-relaxed max-w-2xl text-pretty">
+            Sibuk praktikum, tugas besar, dan organisasi? Serahkan urusan sapu, pel, plafon sarang laba-laba, hingga kamar mandi ke petugas KsatriaCare yang 100% terverifikasi area ITPLN.
+          </p>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#layanan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary font-semibold text-sm sm:text-base hover:opacity-95 transition-opacity">
+              <span>Hitung &amp; Pilih Paket</span>
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" data-open-wa class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-whatsapp-container text-on-whatsapp-container border border-whatsapp-green font-semibold text-sm sm:text-base hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 20px;" aria-hidden="true">chat</span>
+              <span>Pesan Cepat via WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-outline-variant max-w-lg">
+            <div>
+              <p class="font-display font-bold text-lg sm:text-xl text-light-primary tabular-nums">Rp 55rb</p>
+              <p class="text-xs text-light-on-surface-variant">Mulai per sesi</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-lg sm:text-xl text-on-amber-container tabular-nums">4.9 ★</p>
+              <p class="text-xs text-light-on-surface-variant">120+ kos ITPLN</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-lg sm:text-xl text-clean-teal">100%</p>
+              <p class="text-xs text-light-on-surface-variant">KTP &amp; SKCK Aktif</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Preview Card -->
+        <div class="lg:col-span-5 animate-fade-up">
+          <div class="bg-light-surface border border-outline-variant rounded-xl p-4 sm:p-5 flex flex-col gap-4 shadow-sm">
+            <!-- Mini App Header -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center">
+                  <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">verified_user</span>
+                </div>
+                <div>
+                  <p class="font-headline font-semibold text-sm text-light-on-surface">Halo, Mahasiswa ITPLN 👋</p>
+                  <p class="text-xs text-light-on-surface-variant">Kos H. Malik • Siap Jalan Hari Ini</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-container text-on-teal-container text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-clean-teal"></span>
+                <span>Siap Jalan</span>
+              </span>
+            </div>
+
+            <!-- Dust Alert Card -->
+            <div class="bg-amber-container border border-lightning-amber rounded-lg p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-md bg-lightning-amber text-on-lightning-amber flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">bolt</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="text-[11px] font-bold uppercase tracking-wide text-on-amber-container">Peringatan Debu Kos</span>
+                <p class="text-xs sm:text-sm font-semibold text-on-amber-container">Cegah debu menumpuk &amp; bersin di kamar sepulang kuliah!</p>
+              </div>
+            </div>
+
+            <!-- Quick Interactive Schedule Preview -->
+            <div class="bg-light-surface-card border border-outline-variant rounded-lg p-3.5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-light-on-surface-variant">Pilih Jam Sepulang Kuliah</span>
+                <span class="font-mono text-[11px] text-light-primary bg-light-primary-container px-2 py-0.5 rounded-full">Fleksibel</span>
+              </div>
+              <div class="flex flex-wrap gap-2" id="hero-time-chips">
+                <button type="button" data-time="15:00 WIB" class="hero-time-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-light-primary text-light-on-primary border border-electric-navy transition-colors">15:00 • Sepulang Kuliah</button>
+                <button type="button" data-time="16:30 WIB" class="hero-time-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-light-surface-muted text-light-on-surface border border-outline-variant hover:border-electric-navy transition-colors">16:30</button>
+                <button type="button" data-time="19:00 WIB" class="hero-time-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-light-surface-muted text-light-on-surface border border-outline-variant hover:border-electric-navy transition-colors">19:00</button>
+              </div>
+            </div>
+
+            <!-- Cleaner Card -->
+            <div class="bg-light-surface-card border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center font-headline font-bold text-sm shrink-0">MR</div>
+                <div>
+                  <p class="font-headline font-semibold text-sm text-light-on-surface">Mas Rizky • 4.9 ★</p>
+                  <p class="text-xs text-on-teal-container font-medium">Mode Ditunggu Sambil Nugas</p>
+                </div>
+              </div>
+              <a href="1._beranda_home_dashboard/code.html" class="px-3 py-1.5 rounded-md bg-light-primary-container text-light-primary text-xs font-semibold hover:bg-light-primary hover:text-light-on-primary transition-colors shrink-0">
+                Coba Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points / Why KsatriaCare -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-electric-navy">Kenapa Mahasiswa ITPLN Pilih Kami</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-light-on-surface mt-1">Dirancang Khusus untuk Ritme Anak Kos</h2>
+        </div>
+        <p class="text-sm text-light-on-surface-variant max-w-md">Bukan jasa bersih-bersih umum yang kaku. Semua fitur dibuat berdasarkan masalah nyata di kos sekitar kampus.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-light-surface-card border border-outline-variant rounded-lg p-5 flex flex-col gap-3 hover:border-electric-navy transition-colors">
+          <div class="w-10 h-10 rounded-md bg-amber-container text-on-amber-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 22px;">schedule</span>
+          </div>
+          <h3 class="font-headline font-semibold text-base text-light-on-surface">Jadwal Sepulang Kuliah</h3>
+          <p class="text-sm text-light-on-surface-variant">Pilih slot sore (15:00 / 16:30), malam (19:00), atau Sabtu pagi tanpa bentrok jam kelas.</p>
+        </article>
+
+        <article class="bg-light-surface-card border border-outline-variant rounded-lg p-5 flex flex-col gap-3 hover:border-electric-navy transition-colors">
+          <div class="w-10 h-10 rounded-md bg-teal-container text-on-teal-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 22px;">shield_lock</span>
+          </div>
+          <h3 class="font-headline font-semibold text-base text-light-on-surface">Aman Barang Berharga</h3>
+          <p class="text-sm text-light-on-surface-variant">Tersedia Mode Ditunggu Sambil Nugas &amp; aturan pintu kamar terbuka sedikit sesuai tata tertib kos.</p>
+        </article>
+
+        <article class="bg-light-surface-card border border-outline-variant rounded-lg p-5 flex flex-col gap-3 hover:border-electric-navy transition-colors">
+          <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 22px;">autorenew</span>
+          </div>
+          <h3 class="font-headline font-semibold text-base text-light-on-surface">Sistem Fokus Bergantian</h3>
+          <p class="text-sm text-light-on-surface-variant">Minggu 1 fokus kamar &amp; plafon laba-laba, Minggu 2 fokus kamar mandi menyeluruh. Lebih hemat!</p>
+        </article>
+
+        <article class="bg-light-surface-card border border-outline-variant rounded-lg p-5 flex flex-col gap-3 hover:border-electric-navy transition-colors">
+          <div class="w-10 h-10 rounded-md bg-whatsapp-container text-on-whatsapp-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 22px;">mop</span>
+          </div>
+          <h3 class="font-headline font-semibold text-base text-light-on-surface">Bisa Bawa Alat Sendiri</h3>
+          <p class="text-sm text-light-on-surface-variant">Belum punya pel atau sapu plafon panjang di kos? Petugas kami siap bawa alat lengkap (+Rp 5.000).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Package Configurator & Pricing -->
+    <section id="layanan" class="bg-light-surface-card border-y border-outline-variant py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-electric-navy">Simulasi &amp; Pilih Paket</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-light-on-surface mt-1">Atur Paket Sesuai Kebutuhan Kosmu</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold self-start sm:self-auto">
+            <span class="material-symbols-outlined" style="font-size: 16px;">local_offer</span>
+            <span>Otomatis Diskon Ksatria ITPLN -Rp 5.000</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Controls -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <!-- Frequency Selector -->
+            <div class="flex flex-col gap-2.5">
+              <label class="font-headline font-semibold text-sm text-light-on-surface">1. Pilih Frekuensi Kunjungan</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Frekuensi Kunjungan">
+                <button type="button" data-freq="mingguan" data-price="55000" data-label="Paket Rutin Mingguan" class="lp-freq-card text-left p-4 rounded-lg border-2 border-electric-navy bg-light-primary-container/40 transition-all">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-container text-on-amber-container text-[11px] font-semibold">Paling Hemat</span>
+                  </div>
+                  <p class="font-headline font-bold text-base text-light-on-surface">Mingguan</p>
+                  <p class="font-headline font-bold text-lg text-light-primary tabular-nums mt-1">Rp 55.000 <span class="text-xs font-normal text-light-on-surface-variant">/sesi</span></p>
+                </button>
+
+                <button type="button" data-freq="duamingguan" data-price="65000" data-label="Paket Dua Mingguan" class="lp-freq-card text-left p-4 rounded-lg border border-outline-variant bg-light-surface-card hover:border-electric-navy transition-all">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-teal-container text-on-teal-container text-[11px] font-semibold">Favorit Mahasiswa</span>
+                  </div>
+                  <p class="font-headline font-bold text-base text-light-on-surface">Dua Mingguan</p>
+                  <p class="font-headline font-bold text-lg text-light-primary tabular-nums mt-1">Rp 65.000 <span class="text-xs font-normal text-light-on-surface-variant">/sesi</span></p>
+                </button>
+
+                <button type="button" data-freq="sekalipanggil" data-price="75000" data-label="Sekali Panggil (On-Demand)" class="lp-freq-card text-left p-4 rounded-lg border border-outline-variant bg-light-surface-card hover:border-electric-navy transition-all">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-[11px] font-semibold">Menyeluruh</span>
+                  </div>
+                  <p class="font-headline font-bold text-base text-light-on-surface">Sekali Panggil</p>
+                  <p class="font-headline font-bold text-lg text-light-primary tabular-nums mt-1">Rp 75.000 <span class="text-xs font-normal text-light-on-surface-variant">/sesi</span></p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Focus Mode -->
+            <div id="lp-focus-section" class="flex flex-col gap-2.5">
+              <label class="font-headline font-semibold text-sm text-light-on-surface">2. Fokus Pembersihan</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="lp-focus-label flex items-start gap-3 p-4 rounded-lg border-2 border-electric-navy bg-light-surface-card cursor-pointer transition-all">
+                  <input type="radio" name="lp_focus" value="0" data-label="Sistem Bergantian (Hemat)" checked class="mt-0.5 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-headline font-semibold text-sm text-light-on-surface">Sistem Bergantian</span>
+                      <span class="px-2 py-0.5 rounded-full bg-amber-container text-on-amber-container text-[11px] font-semibold">Termasuk</span>
+                    </div>
+                    <p class="text-xs text-light-on-surface-variant mt-1">Minggu 1 Kamar &amp; Plafon, Minggu 2 Kamar Mandi.</p>
+                  </div>
+                </label>
+
+                <label class="lp-focus-label flex items-start gap-3 p-4 rounded-lg border border-outline-variant bg-light-surface-card cursor-pointer transition-all">
+                  <input type="radio" name="lp_focus" value="20000" data-label="Bersih Total Sekaligus" class="mt-0.5 w-4 h-4 text-light-primary border-outline focus:ring-electric-navy">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-headline font-semibold text-sm text-light-on-surface">Bersih Total</span>
+                      <span class="text-xs font-semibold text-light-primary tabular-nums">+Rp 20.000</span>
+                    </div>
+                    <p class="text-xs text-light-on-surface-variant mt-1">Kamar tidur + kamar mandi dalam 1 kunjungan.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="flex flex-col gap-2.5">
+              <label class="font-headline font-semibold text-sm text-light-on-surface">3. Kebutuhan Tambahan Anak Kos</label>
+              <div class="flex flex-col gap-2.5">
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-md border border-outline-variant bg-light-surface-card cursor-pointer hover:border-electric-navy transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="lp-addon w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy" data-price="0" data-name="Sapu Sarang Laba-laba" checked>
+                    <span class="text-sm text-light-on-surface">Sapu Sarang Laba-laba &amp; Sudut Plafon Tinggi</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold shrink-0">Gratis</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-md border border-outline-variant bg-light-surface-card cursor-pointer hover:border-electric-navy transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="lp-addon w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy" data-price="5000" data-name="Alat Pel Lengkap" checked>
+                    <span class="text-sm text-light-on-surface">Bawa Alat Pel Lengkap dari Petugas</span>
+                  </div>
+                  <span class="text-xs font-semibold text-light-primary tabular-nums shrink-0">+Rp 5.000</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-md border border-outline-variant bg-light-surface-card cursor-pointer hover:border-electric-navy transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="lp-addon w-5 h-5 rounded-sm border-outline text-light-primary focus:ring-electric-navy" data-price="20000" data-name="Titip Laundry Kiloan">
+                    <span class="text-sm text-light-on-surface">Titip Laundry Kiloan Sekalian</span>
+                  </div>
+                  <span class="text-xs font-semibold text-light-primary tabular-nums shrink-0">+Rp 20.000</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary Card -->
+          <div class="lg:col-span-5 bg-light-surface border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-4 lg:sticky lg:top-24">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h3 class="font-headline font-bold text-lg text-light-on-surface">Estimasi Pesanan</h3>
+              <span class="font-mono text-xs text-light-primary bg-light-primary-container px-2.5 py-1 rounded-full">ITPLN-PROMO</span>
+            </div>
+
+            <dl class="flex flex-col gap-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-light-on-surface-variant">Paket Dipilih</dt>
+                <dd id="sum-paket" class="font-semibold text-light-on-surface text-right">Paket Rutin Mingguan</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-light-on-surface-variant">Fokus Sesi</dt>
+                <dd id="sum-focus" class="font-semibold text-light-on-surface text-right">Sistem Bergantian (Hemat)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-light-on-surface-variant">Tambahan</dt>
+                <dd id="sum-addons" class="font-semibold text-light-on-surface text-right">Sapu Plafon, Alat Pel</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                <dt class="text-light-on-surface-variant">Subtotal</dt>
+                <dd id="sum-subtotal" class="font-semibold text-light-on-surface tabular-nums">Rp 60.000</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-teal-container">Diskon Ksatria ITPLN</dt>
+                <dd class="font-semibold text-on-teal-container tabular-nums">-Rp 5.000</dd>
+              </div>
+            </dl>
+
+            <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+              <span class="font-headline font-bold text-base text-light-on-surface">Total Bayar</span>
+              <span id="sum-total" class="font-display font-bold text-2xl text-light-primary tabular-nums">Rp 55.000</span>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button id="lp-continue-app" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-light-primary text-light-on-primary font-semibold text-sm hover:opacity-95 transition-opacity">
+                <span>Lanjut Atur Jadwal di App</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-open-wa class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-whatsapp-container text-on-whatsapp-container border border-whatsapp-green font-semibold text-sm hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;" aria-hidden="true">chat</span>
+                <span>Kirim Paket Ini ke WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Protocol & Cleaner Verification -->
+    <section id="keamanan" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-clean-teal">Protokol Keamanan Kos</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-light-on-surface">Tenang Saat Kamar Dibersihkan</h2>
+          <p class="text-sm sm:text-base text-light-on-surface-variant">Kami paham laptop tugas akhir, dompet, dan privasi kos adalah prioritas utama. Kamu bebas memilih protokol pengawasan sebelum sesi dimulai.</p>
+
+          <!-- Interactive Protocol Tabs -->
+          <div class="flex flex-col gap-3 pt-2">
+            <button type="button" data-proto="ditunggu" class="proto-btn text-left p-4 rounded-lg border-2 border-clean-teal bg-teal-container/40 flex items-start gap-3 transition-all">
+              <span class="material-symbols-outlined text-clean-teal mt-0.5" style="font-size: 22px; font-variation-settings: 'FILL' 1;">laptop_mac</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-headline font-semibold text-sm text-light-on-surface">Mode Ditunggu Sambil Nugas</span>
+                  <span class="px-2 py-0.5 rounded-full bg-teal-container text-on-teal-container text-[11px] font-semibold">Direkomendasikan</span>
+                </div>
+                <p class="text-xs text-light-on-surface-variant mt-1">Kamu tetap di kamar mengerjakan tugas; semua barang berharga tetap dalam pengawasanmu.</p>
+              </div>
+            </button>
+
+            <button type="button" data-proto="diamankan" class="proto-btn text-left p-4 rounded-lg border border-outline-variant bg-light-surface-card hover:border-clean-teal flex items-start gap-3 transition-all">
+              <span class="material-symbols-outlined text-electric-navy mt-0.5" style="font-size: 22px;">lock</span>
+              <div>
+                <span class="font-headline font-semibold text-sm text-light-on-surface">Barang Berharga Sudah Diamankan</span>
+                <p class="text-xs text-light-on-surface-variant mt-1">Checklist wajib: Laptop, dompet &amp; ponsel disimpan di lemari terkunci sebelum petugas masuk.</p>
+              </div>
+            </button>
+
+            <button type="button" data-proto="pintu" class="proto-btn text-left p-4 rounded-lg border border-outline-variant bg-light-surface-card hover:border-clean-teal flex items-start gap-3 transition-all">
+              <span class="material-symbols-outlined text-electric-navy mt-0.5" style="font-size: 22px;">meeting_room</span>
+              <div>
+                <span class="font-headline font-semibold text-sm text-light-on-surface">Pintu Terbuka Sesuai Tata Tertib Kos</span>
+                <p class="text-xs text-light-on-surface-variant mt-1">Pintu kamar wajib terbuka sedikit selama pembersihan berlangsung, sesuai aturan ibu/bapak kos.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cleaner Card & Protocol Status -->
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface-card border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-display font-bold text-xl shrink-0">MR</div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline font-bold text-lg text-light-on-surface">Mas Rizky</h3>
+                  <span class="text-sm font-semibold text-on-amber-container tabular-nums">4.9 ★ (120+ kos)</span>
+                </div>
+                <p class="text-xs text-light-on-surface-variant mt-0.5">Petugas Khusus Area Duri Kosambi &amp; ITPLN</p>
+                <span class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">
+                  <span class="material-symbols-outlined" style="font-size: 14px;">verified_user</span>
+                  <span>KTP &amp; SKCK Terverifikasi</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-teal-container border border-clean-teal rounded-lg p-4 flex flex-col gap-2">
+              <div class="flex items-center gap-2 text-on-teal-container font-headline font-semibold text-sm">
+                <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">shield_lock</span>
+                <span id="proto-preview-title">Pengawasan Aktif: Mode Ditunggu Sambil Nugas</span>
+              </div>
+              <p id="proto-preview-desc" class="text-xs sm:text-sm text-on-teal-container">
+                Petugas bekerja di area kamar &amp; kamar mandi sementara mahasiswa tetap berada di meja belajar. Transparan dan bebas khawatir.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-light-on-surface-variant pt-1">
+              <span>Ingin lihat alur pemesanan lengkap?</span>
+              <a href="3._jadwal_keamanan/code.html" class="font-semibold text-light-primary hover:underline">Buka Layar Jadwal &amp; Keamanan →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Tracker Demo -->
+    <section id="tracker" class="bg-light-surface-card border-y border-outline-variant py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-electric-navy">Transparansi Real-Time</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-light-on-surface mt-1">Pantau Sesi Pembersihan Secara Langsung</h2>
+          <p class="text-sm text-light-on-surface-variant mt-2">Coba klik tombol simulasi di bawah untuk melihat bagaimana status kamar diperbarui secara real-time.</p>
+        </div>
+
+        <div class="bg-light-surface border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant">
+            <div>
+              <p class="font-headline font-bold text-base text-light-on-surface">Sesi Aktif • Kos H. Malik</p>
+              <p class="text-xs text-light-on-surface-variant">Petugas: Mas Rizky • Kode: <span class="font-mono text-light-primary">#KC-ITPLN-042</span></p>
+            </div>
+            <button id="sim-step-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined" style="font-size: 18px;">play_arrow</span>
+              <span>Simulasikan Tahap Berikutnya</span>
+            </button>
+          </div>
+
+          <!-- Stepper -->
+          <div class="grid grid-cols-3 gap-3">
+            <div id="step-1" class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">check</span>
+              </div>
+              <span class="text-xs font-semibold text-on-teal-container">Petugas Tiba</span>
+            </div>
+            <div id="step-2" class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 20px;">cleaning_services</span>
+              </div>
+              <span class="text-xs font-semibold text-light-primary">Sedang Dibersihkan</span>
+            </div>
+            <div id="step-3" class="flex flex-col items-center text-center gap-1.5">
+              <div class="w-10 h-10 rounded-full bg-light-surface-muted text-outline border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 20px;">verified</span>
+              </div>
+              <span class="text-xs font-semibold text-outline">Selesai</span>
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <ul class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-3" id="sim-checklist">
+            <li class="flex items-center justify-between gap-3 text-sm">
+              <span class="text-light-on-surface-variant line-through">1. Bersihkan debu &amp; sarang laba-laba langit-langit</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">Selesai</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 text-sm">
+              <span class="font-semibold text-light-on-surface">2. Sapu &amp; pel lantai kamar kos</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-xs font-semibold">Proses</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 text-sm">
+              <span class="text-light-on-surface-variant">3. Sikat lantai &amp; kloset kamar mandi</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-muted text-light-on-surface-variant text-xs font-semibold">Menunggu</span>
+            </li>
+          </ul>
+
+          <div class="flex justify-end">
+            <a href="5._pantau_sesi_live_tracker/code.html" class="text-xs sm:text-sm font-semibold text-light-primary hover:underline">Buka Halaman Pantau Sesi Lengkap →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & FAQ -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Testimonials -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-electric-navy">Kata Mahasiswa ITPLN</span>
+          <h2 class="font-display font-bold text-2xl text-light-on-surface">Sudah Dipercaya 120+ Penghuni Kos</h2>
+
+          <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-2">
+            <p class="text-sm text-light-on-surface italic">"Minggu UAS kamar berdebu banget, untung ada KsatriaCare. Bisa pilih mode ditunggu sambil nugas, jadi laptop aman dan kamar langsung kinclong."</p>
+            <p class="text-xs font-semibold text-light-primary">— Fadlan, Teknik Informatika ITPLN (Kos H. Malik)</p>
+          </div>
+
+          <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-2">
+            <p class="text-sm text-light-on-surface italic">"Suka banget sama paket rutin mingguan yang sistem bergantian. Harganya masuk akal buat anak kos dan sarang laba-laba plafon bersih semua."</p>
+            <p class="text-xs font-semibold text-light-primary">— Nabila, Teknik Elektro ITPLN (Kos Duri Kosambi)</p>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-electric-navy">Pertanyaan Umum (FAQ)</span>
+          <h2 class="font-display font-bold text-2xl text-light-on-surface mb-1">Sering Ditanyakan</h2>
+
+          <div class="bg-light-surface-card border border-outline-variant rounded-lg divide-y divide-outline-variant">
+            <div class="faq-item">
+              <button type="button" aria-expanded="true" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-headline font-semibold text-sm sm:text-base text-light-on-surface">
+                <span>Apakah aman untuk laptop dan barang berharga di kamar?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform rotate-180" style="font-size: 20px;">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-sm text-light-on-surface-variant">
+                Ya. Semua petugas KsatriaCare wajib verifikasi KTP &amp; SKCK, tidak menginap, dan kamu bisa memilih <strong>Mode Ditunggu Sambil Nugas</strong> serta aturan pintu kamar terbuka sedikit selama pembersihan.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-headline font-semibold text-sm sm:text-base text-light-on-surface">
+                <span>Bagaimana cara kerja Sistem Bergantian (Rp 55.000)?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform" style="font-size: 20px;">expand_more</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-4 text-sm text-light-on-surface-variant">
+                Pada Paket Rutin Mingguan, Minggu ke-1 fokus pada area kamar tidur, meja belajar, dan plafon sarang laba-laba. Minggu ke-2 fokus pada kamar mandi secara menyeluruh agar biaya tetap hemat untuk mahasiswa.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-headline font-semibold text-sm sm:text-base text-light-on-surface">
+                <span>Apakah petugas membawa alat pel dan cairan pembersih?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform" style="font-size: 20px;">expand_more</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-4 text-sm text-light-on-surface-variant">
+                Jika di kos sudah tersedia sapu dan pel, kamu tidak perlu biaya tambahan. Jika belum punya, cukup centang add-on <strong>Bawa Alat Pel Lengkap (+Rp 5.000)</strong> dan petugas kami akan membawanya.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" aria-expanded="false" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-headline font-semibold text-sm sm:text-base text-light-on-surface">
+                <span>Pembayarannya pakai apa saja?</span>
+                <span class="material-symbols-outlined faq-icon transition-transform" style="font-size: 20px;">expand_more</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-4 text-sm text-light-on-surface-variant">
+                Mendukung QRIS, GoPay, Dana, dan Tunai langsung ke petugas setelah sesi selesai.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with App Screen Shortcuts -->
+  <footer class="bg-light-surface-card border-t border-outline-variant py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary relative" aria-hidden="true">
+            <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">shield</span>
+            <span class="material-symbols-outlined text-lightning-amber absolute" style="font-size: 12px; font-variation-settings: 'FILL' 1;">bolt</span>
+          </div>
+          <span class="font-headline font-bold text-base text-light-primary">KsatriaCare ITPLN</span>
+        </div>
+        <p class="text-sm text-light-on-surface-variant max-w-sm">
+          Layanan kebersihan kamar kos mahasiswa sekitar Kampus Institut Teknologi PLN, Duri Kosambi, Jakarta Barat.
+        </p>
+      </div>
+
+      <div class="md:col-span-7 flex flex-col gap-3">
+        <h3 class="font-headline font-semibold text-sm text-light-on-surface">Navigasi Layar Aplikasi Interaktif</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="1._beranda_home_dashboard/code.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface hover:border-electric-navy hover:text-light-primary transition-colors">1. Beranda</a>
+          <a href="2._pilih_paket_configurator/code.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface hover:border-electric-navy hover:text-light-primary transition-colors">2. Pilih Paket</a>
+          <a href="3._jadwal_keamanan/code.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface hover:border-electric-navy hover:text-light-primary transition-colors">3. Jadwal &amp; Keamanan</a>
+          <a href="4._konfirmasi_pesanan/code.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface hover:border-electric-navy hover:text-light-primary transition-colors">4. Konfirmasi Pesanan</a>
+          <a href="5._pantau_sesi_live_tracker/code.html" class="px-3 py-1.5 rounded-md border border-outline-variant bg-light-surface text-xs font-semibold text-light-on-surface hover:border-electric-navy hover:text-light-primary transition-colors">5. Pantau Sesi</a>
+        </div>
+        <p class="text-xs text-light-on-surface-variant pt-2">© 2026 KsatriaCare • Proyek Technopreneurship Mahasiswa ITPLN.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive WhatsApp Quick Booking Modal -->
+  <div id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/50 p-0 sm:p-4">
+    <div class="w-full max-w-md bg-light-surface-card rounded-t-xl sm:rounded-xl border border-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 22px;" aria-hidden="true">chat</span>
+          <h2 id="wa-modal-title" class="font-headline font-bold text-base text-light-on-surface">Pesan Cepat via WhatsApp</h2>
+        </div>
+        <button id="close-wa-modal" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-full bg-light-surface-muted flex items-center justify-center text-light-on-surface hover:bg-outline-variant">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="wa-nama" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Nama Mahasiswa</label>
+          <input id="wa-nama" type="text" value="Fadlan" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+        <div>
+          <label for="wa-kos" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Nama Kos / Blok</label>
+          <input id="wa-kos" type="text" value="Kos H. Malik" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-md bg-light-surface-muted border border-outline-variant">
+        <p id="wa-preview-msg" class="text-sm text-light-on-surface leading-relaxed"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="copy-wa-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-outline-variant bg-light-surface-card text-light-on-surface text-sm font-semibold hover:bg-light-surface-muted">
+          <span class="material-symbols-outlined" style="font-size: 18px;">content_copy</span>
+          <span>Salin Pesan</span>
+        </button>
+        <a id="open-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-whatsapp-container text-on-whatsapp-container border border-whatsapp-green text-sm font-semibold hover:opacity-90">
+          <span class="material-symbols-outlined text-whatsapp-green" style="font-size: 18px;">send</span>
+          <span>Buka WhatsApp</span>
+        </a>
+      </div>
+
+      <p id="wa-copy-feedback" class="hidden text-xs font-semibold text-on-teal-container bg-teal-container px-3 py-2 rounded-md text-center">
+        Pesan berhasil disalin! Silakan tempel ke WhatsApp Admin KsatriaCare.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile nav toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          menuIcon.textContent = isHidden ? 'menu' : 'close';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        });
+      }
+
+      // Hero time chip selection
+      var selectedHeroTime = '15:00 WIB';
+      document.querySelectorAll('.hero-time-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.hero-time-chip').forEach(function (b) {
+            b.className = 'hero-time-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-light-surface-muted text-light-on-surface border border-outline-variant hover:border-electric-navy transition-colors';
+          });
+          btn.className = 'hero-time-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-light-primary text-light-on-primary border border-electric-navy transition-colors';
+          selectedHeroTime = btn.getAttribute('data-time') || '15:00 WIB';
+          updateWaPreview();
+        });
+      });
+
+      // Package configurator state
+      var state = {
+        freq: 'mingguan',
+        paketLabel: 'Paket Rutin Mingguan',
+        basePrice: 55000,
+        focusExtra: 0,
+        focusLabel: 'Sistem Bergantian (Hemat)',
+        addonsExtra: 5000,
+        addonsList: ['Sapu Sarang Laba-laba', 'Alat Pel Lengkap'],
+        discount: 5000,
+        total: 55000
+      };
+
+      function formatRp(num) {
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function recalc() {
+        var focusSection = document.getElementById('lp-focus-section');
+        if (state.freq === 'sekalipanggil') {
+          focusSection.classList.add('hidden');
+          state.focusExtra = 0;
+          state.focusLabel = 'Bersih Menyeluruh (1x Sesi)';
+        } else {
+          focusSection.classList.remove('hidden');
+          var checkedFocus = document.querySelector('input[name="lp_focus"]:checked');
+          state.focusExtra = checkedFocus ? parseInt(checkedFocus.value, 10) : 0;
+          state.focusLabel = checkedFocus ? checkedFocus.getAttribute('data-label') : 'Sistem Bergantian (Hemat)';
+        }
+
+        var addonsExtra = 0;
+        var addonsList = [];
+        document.querySelectorAll('.lp-addon').forEach(function (cb) {
+          if (cb.checked) {
+            addonsExtra += parseInt(cb.getAttribute('data-price'), 10) || 0;
+            addonsList.push(cb.getAttribute('data-name'));
+          }
+        });
+        state.addonsExtra = addonsExtra;
+        state.addonsList = addonsList;
+
+        var subtotal = state.basePrice + state.focusExtra + state.addonsExtra;
+        state.total = Math.max(0, subtotal - state.discount);
+
+        document.getElementById('sum-paket').textContent = state.paketLabel;
+        document.getElementById('sum-focus').textContent = state.focusLabel;
+        document.getElementById('sum-addons').textContent = addonsList.length ? addonsList.join(', ') : 'Tidak ada tambahan';
+        document.getElementById('sum-subtotal').textContent = formatRp(subtotal);
+        document.getElementById('sum-total').textContent = formatRp(state.total);
+        updateWaPreview();
+      }
+
+      document.querySelectorAll('.lp-freq-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.lp-freq-card').forEach(function (c) {
+            c.classList.remove('border-2', 'border-electric-navy', 'bg-light-primary-container/40');
+            c.classList.add('border', 'border-outline-variant', 'bg-light-surface-card');
+          });
+          card.classList.remove('border', 'border-outline-variant', 'bg-light-surface-card');
+          card.classList.add('border-2', 'border-electric-navy', 'bg-light-primary-container/40');
+          state.freq = card.getAttribute('data-freq');
+          state.basePrice = parseInt(card.getAttribute('data-price'), 10) || 55000;
+          state.paketLabel = card.getAttribute('data-label');
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('input[name="lp_focus"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.lp-focus-label').forEach(function (lbl) {
+            lbl.classList.remove('border-2', 'border-electric-navy');
+            lbl.classList.add('border', 'border-outline-variant');
+          });
+          radio.closest('.lp-focus-label').classList.remove('border', 'border-outline-variant');
+          radio.closest('.lp-focus-label').classList.add('border-2', 'border-electric-navy');
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('.lp-addon').forEach(function (cb) {
+        cb.addEventListener('change', recalc);
+      });
+
+      // Continue to App with saved state
+      var continueBtn = document.getElementById('lp-continue-app');
+      if (continueBtn) {
+        continueBtn.addEventListener('click', function () {
+          try {
+            localStorage.setItem('ksatriacare_order', JSON.stringify({
+              freq: state.freq,
+              paketLabel: state.paketLabel,
+              basePrice: state.basePrice,
+              focusExtra: state.focusExtra,
+              focusLabel: state.focusLabel,
+              addonsExtra: state.addonsExtra,
+              addonsText: state.addonsList.join(', ') || 'Tidak ada tambahan',
+              subtotal: state.basePrice + state.focusExtra + state.addonsExtra,
+              discount: state.discount,
+              total: state.total
+            }));
+          } catch (e) {}
+          window.location.href = '3._jadwal_keamanan/code.html';
+        });
+      }
+
+      // Security protocol interactive tabs
+      var protoData = {
+        ditunggu: {
+          title: 'Pengawasan Aktif: Mode Ditunggu Sambil Nugas',
+          desc: 'Petugas bekerja di area kamar & kamar mandi sementara mahasiswa tetap berada di meja belajar. Transparan dan bebas khawatir.'
+        },
+        diamankan: {
+          title: 'Pengawasan Aktif: Barang Berharga Terkunci',
+          desc: 'Laptop, dompet, dan ponsel telah diamankan di lemari terkunci. Petugas hanya membersihkan area terbuka sesuai checklist.'
+        },
+        pintu: {
+          title: 'Status Pintu Kos: Terbuka Sedikit Sesuai Aturan',
+          desc: 'Sesuai tata tertib kos sekitar ITPLN, pintu kamar tetap terbuka sedikit selama sesi berlangsung.'
+        }
+      };
+      document.querySelectorAll('.proto-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.proto-btn').forEach(function (b) {
+            b.classList.remove('border-2', 'border-clean-teal', 'bg-teal-container/40');
+            b.classList.add('border', 'border-outline-variant', 'bg-light-surface-card');
+          });
+          btn.classList.remove('border', 'border-outline-variant', 'bg-light-surface-card');
+          btn.classList.add('border-2', 'border-clean-teal', 'bg-teal-container/40');
+          var key = btn.getAttribute('data-proto');
+          if (protoData[key]) {
+            document.getElementById('proto-preview-title').textContent = protoData[key].title;
+            document.getElementById('proto-preview-desc').textContent = protoData[key].desc;
+          }
+        });
+      });
+
+      // Live Tracker simulation
+      var simStage = 2; // 1 = tiba, 2 = proses, 3 = selesai
+      var simBtn = document.getElementById('sim-step-btn');
+      function renderSimStage() {
+        var s1 = document.getElementById('step-1');
+        var s2 = document.getElementById('step-2');
+        var s3 = document.getElementById('step-3');
+        var list = document.getElementById('sim-checklist');
+        if (simStage === 1) {
+          s1.innerHTML = '<div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;">directions_walk</span></div><span class="text-xs font-semibold text-light-primary">Petugas Tiba</span>';
+          s2.innerHTML = '<div class="w-10 h-10 rounded-full bg-light-surface-muted text-outline border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;">cleaning_services</span></div><span class="text-xs font-semibold text-outline">Sedang Dibersihkan</span>';
+          s3.innerHTML = '<div class="w-10 h-10 rounded-full bg-light-surface-muted text-outline border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;">verified</span></div><span class="text-xs font-semibold text-outline">Selesai</span>';
+          list.innerHTML = '<li class="flex items-center justify-between gap-3 text-sm"><span class="font-semibold text-light-on-surface">1. Bersihkan debu &amp; sarang laba-laba langit-langit</span><span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-xs font-semibold">Proses</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant">2. Sapu &amp; pel lantai kamar kos</span><span class="px-2.5 py-0.5 rounded-full bg-light-surface-muted text-light-on-surface-variant text-xs font-semibold">Menunggu</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant">3. Sikat lantai &amp; kloset kamar mandi</span><span class="px-2.5 py-0.5 rounded-full bg-light-surface-muted text-light-on-surface-variant text-xs font-semibold">Menunggu</span></li>';
+        } else if (simStage === 2) {
+          s1.innerHTML = '<div class="w-10 h-10 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1;">check</span></div><span class="text-xs font-semibold text-on-teal-container">Petugas Tiba</span>';
+          s2.innerHTML = '<div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;">cleaning_services</span></div><span class="text-xs font-semibold text-light-primary">Sedang Dibersihkan</span>';
+          s3.innerHTML = '<div class="w-10 h-10 rounded-full bg-light-surface-muted text-outline border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;">verified</span></div><span class="text-xs font-semibold text-outline">Selesai</span>';
+          list.innerHTML = '<li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant line-through">1. Bersihkan debu &amp; sarang laba-laba langit-langit</span><span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">Selesai</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="font-semibold text-light-on-surface">2. Sapu &amp; pel lantai kamar kos</span><span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-xs font-semibold">Proses</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant">3. Sikat lantai &amp; kloset kamar mandi</span><span class="px-2.5 py-0.5 rounded-full bg-light-surface-muted text-light-on-surface-variant text-xs font-semibold">Menunggu</span></li>';
+        } else {
+          s1.innerHTML = '<div class="w-10 h-10 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1;">check</span></div><span class="text-xs font-semibold text-on-teal-container">Petugas Tiba</span>';
+          s2.innerHTML = '<div class="w-10 h-10 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1;">check</span></div><span class="text-xs font-semibold text-on-teal-container">Selesai Dibersihkan</span>';
+          s3.innerHTML = '<div class="w-10 h-10 rounded-full bg-teal-container text-on-teal-container flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1;">verified</span></div><span class="text-xs font-semibold text-on-teal-container">Selesai</span>';
+          list.innerHTML = '<li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant line-through">1. Bersihkan debu &amp; sarang laba-laba langit-langit</span><span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">Selesai</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant line-through">2. Sapu &amp; pel lantai kamar kos</span><span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">Selesai</span></li><li class="flex items-center justify-between gap-3 text-sm"><span class="text-light-on-surface-variant line-through">3. Sikat lantai &amp; kloset kamar mandi</span><span class="px-2.5 py-0.5 rounded-full bg-teal-container text-on-teal-container text-xs font-semibold">Selesai</span></li>';
+        }
+      }
+      if (simBtn) {
+        simBtn.addEventListener('click', function () {
+          simStage = simStage >= 3 ? 1 : simStage + 1;
+          renderSimStage();
+        });
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = btn.nextElementSibling;
+          var icon = btn.querySelector('.faq-icon');
+          var isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          if (icon) icon.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+
+      // WhatsApp Modal
+      var waModal = document.getElementById('wa-modal');
+      var closeWaBtn = document.getElementById('close-wa-modal');
+      var waNama = document.getElementById('wa-nama');
+      var waKos = document.getElementById('wa-kos');
+      var waPreview = document.getElementById('wa-preview-msg');
+      var waLink = document.getElementById('open-wa-link');
+      var copyWaBtn = document.getElementById('copy-wa-btn');
+      var copyFeedback = document.getElementById('wa-copy-feedback');
+
+      function updateWaPreview() {
+        var nama = (waNama && waNama.value.trim()) || 'Mahasiswa ITPLN';
+        var kos = (waKos && waKos.value.trim()) || 'Kos Area ITPLN';
+        var msg = 'Halo Admin KsatriaCare! Saya ' + nama + ' di ' + kos + ' mau pesan ' + state.paketLabel + ' (' + formatRp(state.total) + ' setelah diskon ITPLN) untuk jadwal besok jam ' + selectedHeroTime + '.';
+        if (waPreview) waPreview.textContent = msg;
+        if (waLink) waLink.href = 'https://wa.me/6281234567890?text=' + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll('[data-open-wa]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateWaPreview();
+          waModal.classList.remove('hidden');
+        });
+      });
+
+      if (closeWaBtn) {
+        closeWaBtn.addEventListener('click', function () {
+          waModal.classList.add('hidden');
+          copyFeedback.classList.add('hidden');
+        });
+      }
+      if (waModal) {
+        waModal.addEventListener('click', function (e) {
+          if (e.target === waModal) {
+            waModal.classList.add('hidden');
+            copyFeedback.classList.add('hidden');
+          }
+        });
+      }
+      if (waNama) waNama.addEventListener('input', updateWaPreview);
+      if (waKos) waKos.addEventListener('input', updateWaPreview);
+
+      if (copyWaBtn) {
+        copyWaBtn.addEventListener('click', function () {
+          var text = waPreview ? waPreview.textContent : '';
+          if (navigator.clipboard && text) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          copyFeedback.classList.remove('hidden');
+        });
+      }
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
