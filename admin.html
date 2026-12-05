@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operasional — KsatriaCare ITPLN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-navy': '#1E3A8A',
+            'lightning-amber': '#F59E0B',
+            'on-lightning-amber': '#2A1700',
+            'amber-container': '#FEF3C7',
+            'on-amber-container': '#472A00',
+            'clean-teal': '#0D9488',
+            'on-clean-teal': '#00201D',
+            'teal-container': '#CCFBF1',
+            'on-teal-container': '#003732',
+            'whatsapp-green': '#16A34A',
+            'whatsapp-container': '#F0FDF4',
+            'on-whatsapp-container': '#14532D',
+            'outline': '#64748B',
+            'outline-variant': '#E2E8F0',
+            'error': '#BA1A1A',
+            'light-primary': '#1E3A8A',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EFF0FF',
+            'light-on-primary-container': '#05297A',
+            'light-surface': '#F8FAFC',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-muted': '#F1F5F9',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#475569',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&family=Wix+Madefor+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Admin Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-card border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary relative shrink-0" aria-label="Kembali ke Landing Page">
+          <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">shield</span>
+          <span class="material-symbols-outlined text-lightning-amber absolute" style="font-size: 12px; font-variation-settings: 'FILL' 1;">bolt</span>
+        </a>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-headline font-bold text-base text-light-primary tracking-tight leading-none">KsatriaCare</span>
+            <span class="font-mono text-[10px] font-medium px-2 py-0.5 rounded bg-electric-navy text-white uppercase">Admin</span>
+          </div>
+          <span class="text-[11px] text-light-on-surface-variant mt-0.5 leading-none">Operasional Kos Area ITPLN</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant bg-light-surface-card text-xs sm:text-sm font-semibold text-light-on-surface hover:border-electric-navy">
+          <span class="material-symbols-outlined" style="font-size: 16px;">public</span>
+          <span>Landing Page</span>
+        </a>
+        <a href="1._beranda_home_dashboard/code.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant bg-light-surface-card text-xs sm:text-sm font-semibold text-light-on-surface hover:border-electric-navy">
+          <span class="material-symbols-outlined" style="font-size: 16px;">smartphone</span>
+          <span>App Mahasiswa</span>
+        </a>
+        <button id="open-add-order-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary text-xs sm:text-sm font-semibold hover:opacity-95">
+          <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+          <span>Order Manual</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
+
+    <!-- Sync Banner (if user configured an order in app/landing page) -->
+    <div id="sync-order-banner" class="hidden bg-light-primary-container border border-electric-navy rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="material-symbols-outlined text-electric-navy shrink-0" style="font-size: 20px;">sync</span>
+        <p class="text-xs sm:text-sm text-light-on-primary-container">
+          Terdeteksi pesanan baru dari sesi aplikasi mahasiswa (<strong id="sync-order-label">Paket Rutin Mingguan</strong>).
+        </p>
+      </div>
+      <button id="import-order-btn" type="button" class="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary text-xs font-semibold shrink-0 self-start sm:self-auto">
+        Masukkan ke Antrean Admin
+      </button>
+    </div>
+
+    <!-- KPI Strip -->
+    <section aria-label="Ringkasan Operasional" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+        <span class="text-xs font-medium text-light-on-surface-variant">Total Pesanan Hari Ini</span>
+        <span id="kpi-total" class="font-display font-bold text-2xl text-light-on-surface tabular-nums">4</span>
+        <span class="text-[11px] text-light-on-surface-variant">Area Kampus ITPLN</span>
+      </div>
+      <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+        <span class="text-xs font-medium text-light-on-surface-variant">Sedang Dikerjakan</span>
+        <span id="kpi-active" class="font-display font-bold text-2xl text-light-primary tabular-nums">1</span>
+        <span class="text-[11px] text-clean-teal font-medium">Terpantau live tracker</span>
+      </div>
+      <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+        <span class="text-xs font-medium text-light-on-surface-variant">Estimasi Omzet</span>
+        <span id="kpi-revenue" class="font-display font-bold text-2xl text-light-on-surface tabular-nums">Rp 250.000</span>
+        <span class="text-[11px] text-light-on-surface-variant">Setelah diskon ITPLN</span>
+      </div>
+      <div class="bg-light-surface-card border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+        <span class="text-xs font-medium text-light-on-surface-variant">Petugas Siap Jalan</span>
+        <span id="kpi-cleaners" class="font-display font-bold text-2xl text-clean-teal tabular-nums">2 / 3</span>
+        <span class="text-[11px] text-light-on-surface-variant">KTP &amp; SKCK terverifikasi</span>
+      </div>
+    </section>
+
+    <!-- Main Grid: Order Queue + Cleaner Roster -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Order Queue (8 cols) -->
+      <section class="lg:col-span-8 bg-light-surface-card border border-outline-variant rounded-lg flex flex-col">
+        <!-- Toolbar -->
+        <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Status Pesanan">
+            <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-primary text-light-on-primary">Semua</button>
+            <button type="button" data-filter="menunggu" class="filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-surface-muted text-light-on-surface-variant hover:text-light-on-surface">Menunggu</button>
+            <button type="button" data-filter="berlangsung" class="filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-surface-muted text-light-on-surface-variant hover:text-light-on-surface">Berlangsung</button>
+            <button type="button" data-filter="selesai" class="filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-surface-muted text-light-on-surface-variant hover:text-light-on-surface">Selesai</button>
+          </div>
+
+          <div class="relative w-full sm:w-56">
+            <span class="material-symbols-outlined text-outline absolute left-3 top-1/2 -translate-y-1/2" style="font-size: 16px;">search</span>
+            <input id="search-order" type="text" placeholder="Cari kode, nama, kos..." class="w-full pl-9 pr-3 py-1.5 rounded-md border-outline-variant bg-light-surface text-xs sm:text-sm focus:border-electric-navy focus:ring-electric-navy">
+          </div>
+        </div>
+
+        <!-- Order List (Responsive Cards / Rows) -->
+        <div id="order-list" class="divide-y divide-outline-variant">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Right: Cleaner Roster & House Rules Monitor (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-5">
+        <section class="bg-light-surface-card border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline font-bold text-base text-light-on-surface">Petugas Area ITPLN</h2>
+            <span class="font-mono text-[11px] text-on-teal-container bg-teal-container px-2 py-0.5 rounded">VERIFIED</span>
+          </div>
+
+          <div id="cleaner-roster" class="flex flex-col gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Protocol Reminder Card -->
+        <section class="bg-teal-container border border-clean-teal rounded-lg p-4 flex flex-col gap-2">
+          <div class="flex items-center gap-2 text-on-teal-container font-headline font-semibold text-sm">
+            <span class="material-symbols-outlined" style="font-size: 18px; font-variation-settings: 'FILL' 1;">shield_lock</span>
+            <span>SOP Keamanan Admin</span>
+          </div>
+          <ul class="text-xs text-on-teal-container space-y-1.5 list-disc pl-4">
+            <li>Pastikan petugas konfirmasi status pintu kos terbuka sebelum mulai.</li>
+            <li>Prioritaskan Mode Ditunggu Sambil Nugas jika laptop mahasiswa ada di meja.</li>
+            <li>Kirim link Pantau Sesi ke WA mahasiswa setelah petugas tiba.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="admin-toast" role="status" class="hidden fixed bottom-5 right-5 z-50 bg-light-on-surface text-white px-4 py-3 rounded-md text-xs sm:text-sm font-medium flex items-center gap-2 shadow-sm">
+    <span class="material-symbols-outlined text-clean-teal" style="font-size: 18px;">check_circle</span>
+    <span id="admin-toast-text">Perubahan disimpan</span>
+  </div>
+
+  <!-- Add Manual Order Modal -->
+  <div id="add-order-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-light-on-surface/50 p-0 sm:p-4">
+    <form id="add-order-form" class="w-full max-w-md bg-light-surface-card rounded-t-xl sm:rounded-xl border border-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 id="add-modal-title" class="font-headline font-bold text-base text-light-on-surface">Tambah Pesanan Manual (WA)</h2>
+        <button id="close-add-modal" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-full bg-light-surface-muted flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="new-nama" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Nama Mahasiswa</label>
+          <input id="new-nama" type="text" required placeholder="Contoh: Dimas" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+        <div>
+          <label for="new-kos" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Nama Kos</label>
+          <input id="new-kos" type="text" required placeholder="Contoh: Kos Melati" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="new-paket" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Paket</label>
+          <select id="new-paket" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+            <option value="Paket Rutin Mingguan|55000">Mingguan (Rp 55.000)</option>
+            <option value="Paket Dua Mingguan|65000">Dua Mingguan (Rp 65.000)</option>
+            <option value="Sekali Panggil (On-Demand)|75000">Sekali Panggil (Rp 75.000)</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-jam" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Jadwal</label>
+          <select id="new-jam" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+            <option value="Hari Ini, 15:00 WIB">Hari Ini, 15:00 WIB</option>
+            <option value="Hari Ini, 16:30 WIB">Hari Ini, 16:30 WIB</option>
+            <option value="Hari Ini, 19:00 WIB">Hari Ini, 19:00 WIB</option>
+            <option value="Besok, 15:00 WIB">Besok, 15:00 WIB</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="new-rules" class="block text-xs font-semibold text-light-on-surface-variant mb-1">Protokol Keamanan</label>
+        <select id="new-rules" class="w-full rounded-md border-outline-variant text-sm focus:border-electric-navy focus:ring-electric-navy">
+          <option value="Mode Ditunggu + Pintu Terbuka">Mode Ditunggu + Pintu Terbuka</option>
+          <option value="Barang Diamankan + Pintu Terbuka">Barang Diamankan + Pintu Terbuka</option>
+        </select>
+      </div>
+
+      <button type="submit" class="w-full py-2.5 rounded-md bg-light-primary text-light-on-primary text-sm font-semibold hover:opacity-95">
+        Simpan ke Antrean
+      </button>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var orders = [
+        {
+          id: '#KC-ITPLN-042',
+          student: 'Fadlan',
+          kos: 'Kos H. Malik (Kamar 08)',
+          paket: 'Paket Rutin Mingguan',
+          detail: 'Sistem Bergantian • Alat Pel Lengkap',
+          schedule: 'Hari Ini, 15:00 WIB',
+          rules: 'Mode Ditunggu + Pintu Terbuka',
+          cleaner: 'Mas Rizky',
+          status: 'berlangsung',
+          total: 55000
+        },
+        {
+          id: '#KC-ITPLN-043',
+          student: 'Nabila Putri',
+          kos: 'Kos Duri Kosambi Barat',
+          paket: 'Paket Dua Mingguan',
+          detail: 'Bersih Total • Sapu Plafon',
+          schedule: 'Hari Ini, 16:30 WIB',
+          rules: 'Barang Diamankan + Pintu Terbuka',
+          cleaner: 'Mbak Sari',
+          status: 'menunggu',
+          total: 80000
+        },
+        {
+          id: '#KC-ITPLN-044',
+          student: 'Raka Pratama',
+          kos: 'Kos Semanan Indah',
+          paket: 'Sekali Panggil (On-Demand)',
+          detail: 'Bersih Menyeluruh • Titip Laundry',
+          schedule: 'Hari Ini, 19:00 WIB',
+          rules: 'Mode Ditunggu + Pintu Terbuka',
+          cleaner: 'Belum Ditugaskan',
+          status: 'menunggu',
+          total: 75000
+        },
+        {
+          id: '#KC-ITPLN-041',
+          student: 'Yoga Aditya',
+          kos: 'Kos H. Malik (Kamar 03)',
+          paket: 'Paket Rutin Mingguan',
+          detail: 'Sistem Bergantian',
+          schedule: 'Hari Ini, 10:00 WIB',
+          rules: 'Mode Ditunggu + Pintu Terbuka',
+          cleaner: 'Mas Bagas',
+          status: 'selesai',
+          total: 50000
+        }
+      ];
+
+      var cleaners = [
+        { name: 'Mas Rizky', area: 'Kos H. Malik & Gerbang ITPLN', rating: '4.9 ★', status: 'Sedang Tugas' },
+        { name: 'Mbak Sari', area: 'Duri Kosambi Barat', rating: '4.9 ★', status: 'Siap Jalan' },
+        { name: 'Mas Bagas', area: 'Semanan & Lingkar Luar', rating: '4.8 ★', status: 'Siap Jalan' }
+      ];
+
+      var activeFilter = 'all';
+      var searchQuery = '';
+
+      function formatRp(num) {
+        return 'Rp ' + (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('admin-toast');
+        document.getElementById('admin-toast-text').textContent = msg;
+        t.classList.remove('hidden');
+        setTimeout(function () { t.classList.add('hidden'); }, 2600);
+      }
+
+      function renderKPIs() {
+        var total = orders.length;
+        var active = orders.filter(function (o) { return o.status === 'berlangsung'; }).length;
+        var revenue = orders.reduce(function (sum, o) { return sum + (o.total || 0); }, 0);
+        var readyCleaners = cleaners.filter(function (c) { return c.status === 'Siap Jalan'; }).length;
+
+        document.getElementById('kpi-total').textContent = total;
+        document.getElementById('kpi-active').textContent = active;
+        document.getElementById('kpi-revenue').textContent = formatRp(revenue);
+        document.getElementById('kpi-cleaners').textContent = readyCleaners + ' / ' + cleaners.length;
+      }
+
+      function statusBadge(status) {
+        if (status === 'berlangsung') return '<span class="px-2 py-0.5 rounded bg-light-primary-container text-light-primary font-mono text-[11px] font-medium">Berlangsung</span>';
+        if (status === 'selesai') return '<span class="px-2 py-0.5 rounded bg-teal-container text-on-teal-container font-mono text-[11px] font-medium">Selesai</span>';
+        return '<span class="px-2 py-0.5 rounded bg-amber-container text-on-amber-container font-mono text-[11px] font-medium">Menunggu</span>';
+      }
+
+      function nextActionBtn(order) {
+        if (order.status === 'menunggu') {
+          return '<button type="button" data-action="start" data-id="' + order.id + '" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary text-xs font-semibold hover:opacity-95">Mulai Sesi</button>';
+        }
+        if (order.status === 'berlangsung') {
+          return '<button type="button" data-action="finish" data-id="' + order.id + '" class="px-3 py-1.5 rounded-md bg-clean-teal text-white text-xs font-semibold hover:opacity-95">Tandai Selesai</button>';
+        }
+        return '<span class="text-xs font-medium text-light-on-surface-variant">Terarsip</span>';
+      }
+
+      function renderOrders() {
+        var container = document.getElementById('order-list');
+        var filtered = orders.filter(function (o) {
+          var matchFilter = activeFilter === 'all' || o.status === activeFilter;
+          var q = searchQuery.toLowerCase();
+          var matchSearch = !q || o.id.toLowerCase().indexOf(q) !== -1 || o.student.toLowerCase().indexOf(q) !== -1 || o.kos.toLowerCase().indexOf(q) !== -1;
+          return matchFilter && matchSearch;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="p-8 text-center text-sm text-light-on-surface-variant">Tidak ada pesanan yang cocok dengan filter.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (o) {
+          var cleanerOptions = ['Belum Ditugaskan', 'Mas Rizky', 'Mbak Sari', 'Mas Bagas'].map(function (c) {
+            return '<option value="' + c + '"' + (o.cleaner === c ? ' selected' : '') + '>' + c + '</option>';
+          }).join('');
+
+          return (
+            '<div class="p-4 sm:p-5 flex flex-col gap-3 hover:bg-light-surface/60 transition-colors">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="font-mono text-xs font-medium text-light-primary">' + o.id + '</span>' +
+                  statusBadge(o.status) +
+                '</div>' +
+                '<span class="font-mono text-sm font-semibold text-light-on-surface tabular-nums">' + formatRp(o.total) + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                '<div>' +
+                  '<p class="font-headline font-semibold text-sm text-light-on-surface">' + o.student + ' <span class="font-normal text-light-on-surface-variant">• ' + o.kos + '</span></p>' +
+                  '<p class="text-xs text-light-on-surface-variant mt-0.5">' + o.paket + ' (' + o.detail + ')</p>' +
+                '</div>' +
+                '<div class="text-xs text-left sm:text-right">' +
+                  '<p class="font-semibold text-light-primary tabular-nums">' + o.schedule + '</p>' +
+                  '<p class="text-on-teal-container">' + o.rules + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">' +
+                '<div class="flex items-center gap-2">' +
+                  '<label class="text-xs text-light-on-surface-variant">Petugas:</label>' +
+                  '<select data-assign="' + o.id + '" class="assign-select rounded-md border-outline-variant bg-light-surface text-xs font-medium py-1 pl-2 pr-7 focus:border-electric-navy focus:ring-electric-navy">' + cleanerOptions + '</select>' +
+                '</div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<button type="button" data-copy-wa="' + o.id + '" class="px-2.5 py-1.5 rounded-md border border-outline-variant text-xs font-semibold text-on-whatsapp-container hover:bg-whatsapp-container">Salin WA</button>' +
+                  nextActionBtn(o) +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('.assign-select').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            var id = sel.getAttribute('data-assign');
+            var target = orders.find(function (x) { return x.id === id; });
+            if (target) {
+              target.cleaner = sel.value;
+              showToast('Petugas ' + sel.value + ' ditugaskan ke ' + id);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var act = btn.getAttribute('data-action');
+            var target = orders.find(function (x) { return x.id === id; });
+            if (!target) return;
+            if (act === 'start') {
+              if (target.cleaner === 'Belum Ditugaskan') {
+                target.cleaner = 'Mas Bagas';
+              }
+              target.status = 'berlangsung';
+              showToast('Sesi ' + id + ' dimulai oleh ' + target.cleaner);
+            } else if (act === 'finish') {
+              target.status = 'selesai';
+              showToast('Sesi ' + id + ' ditandai selesai');
+            }
+            renderKPIs();
+            renderOrders();
+          });
+        });
+
+        document.querySelectorAll('[data-copy-wa]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-copy-wa');
+            var o = orders.find(function (x) { return x.id === id; });
+            if (!o) return;
+            var msg = 'Halo ' + o.student + ', pesanan KsatriaCare ' + o.id + ' (' + o.paket + ') dijadwalkan ' + o.schedule + ' dengan petugas ' + o.cleaner + '.';
+            if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(function () {});
+            showToast('Pesan konfirmasi WA untuk ' + o.student + ' disalin');
+          });
+        });
+      }
+
+      function renderRoster() {
+        var el = document.getElementById('cleaner-roster');
+        el.innerHTML = cleaners.map(function (c, idx) {
+          var isReady = c.status === 'Siap Jalan';
+          var badgeCls = isReady ? 'bg-teal-container text-on-teal-container' : 'bg-light-primary-container text-light-primary';
+          return (
+            '<div class="p-3 rounded-md border border-outline-variant bg-light-surface flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<p class="font-headline font-semibold text-sm text-light-on-surface truncate">' + c.name + ' <span class="text-xs font-normal text-on-amber-container">' + c.rating + '</span></p>' +
+                '<p class="text-xs text-light-on-surface-variant truncate">' + c.area + '</p>' +
+              '</div>' +
+              '<button type="button" data-toggle-cleaner="' + idx + '" class="px-2.5 py-1 rounded text-[11px] font-semibold shrink-0 ' + badgeCls + '">' + c.status + '</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-toggle-cleaner]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = parseInt(btn.getAttribute('data-toggle-cleaner'), 10);
+            cleaners[i].status = cleaners[i].status === 'Siap Jalan' ? 'Sedang Tugas' : 'Siap Jalan';
+            renderKPIs();
+            renderRoster();
+          });
+        });
+      }
+
+      // Filter tabs & search
+      document.querySelectorAll('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.filter-tab').forEach(function (t) {
+            t.className = 'filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-surface-muted text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          tab.className = 'filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-light-primary text-light-on-primary';
+          activeFilter = tab.getAttribute('data-filter');
+          renderOrders();
+        });
+      });
+
+      document.getElementById('search-order').addEventListener('input', function (e) {
+        searchQuery = e.target.value || '';
+        renderOrders();
+      });
+
+      // Check localStorage order from student flow
+      try {
+        var saved = JSON.parse(localStorage.getItem('ksatriacare_order') || 'null');
+        if (saved && saved.paketLabel) {
+          var syncBanner = document.getElementById('sync-order-banner');
+          document.getElementById('sync-order-label').textContent = saved.paketLabel + ' • ' + formatRp(saved.total || 55000);
+          syncBanner.classList.remove('hidden');
+          document.getElementById('import-order-btn').addEventListener('click', function () {
+            orders.unshift({
+              id: '#KC-ITPLN-0' + (45 + orders.length),
+              student: 'Mahasiswa ITPLN (Baru)',
+              kos: 'Kos H. Malik',
+              paket: saved.paketLabel,
+              detail: (saved.focusLabel || 'Sistem Bergantian') + ' • ' + (saved.addonsText || ''),
+              schedule: saved.schedule || 'Besok, 15:00 WIB',
+              rules: saved.rules || 'Mode Ditunggu + Pintu Terbuka',
+              cleaner: 'Belum Ditugaskan',
+              status: 'menunggu',
+              total: saved.total || 55000
+            });
+            syncBanner.classList.add('hidden');
+            renderKPIs();
+            renderOrders();
+            showToast('Pesanan dari aplikasi mahasiswa masuk ke antrean!');
+          });
+        }
+      } catch (e) {}
+
+      // Manual order modal
+      var modal = document.getElementById('add-order-modal');
+      document.getElementById('open-add-order-btn').addEventListener('click', function () { modal.classList.remove('hidden'); });
+      document.getElementById('close-add-modal').addEventListener('click', function () { modal.classList.add('hidden'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.add('hidden'); });
+
+      document.getElementById('add-order-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pkt = document.getElementById('new-paket').value.split('|');
+        orders.unshift({
+          id: '#KC-ITPLN-0' + (45 + orders.length),
+          student: document.getElementById('new-nama').value.trim(),
+          kos: document.getElementById('new-kos').value.trim(),
+          paket: pkt[0],
+          detail: 'Order via Admin WA',
+          schedule: document.getElementById('new-jam').value,
+          rules: document.getElementById('new-rules').value,
+          cleaner: 'Belum Ditugaskan',
+          status: 'menunggu',
+          total: parseInt(pkt[1], 10) || 55000
+        });
+        modal.classList.add('hidden');
+        e.target.reset();
+        renderKPIs();
+        renderOrders();
+        showToast('Pesanan manual berhasil ditambahkan');
+      });
+
+      renderKPIs();
+      renderOrders();
+      renderRoster();
+    })();
+  </script>
+</body>
+</html>
